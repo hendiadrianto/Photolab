@@ -1,0 +1,5 @@
+REMbrandt Color Match patch (fixed dependency bundle)
+
+Extract this ZIP into the Rembrandt project root (the folder containing package.json), preserving folder structure and allowing files to merge/replace. It includes the project modules imported by the updated panel-edit.js so patch validators can resolve them.
+
+Then run: npm run check

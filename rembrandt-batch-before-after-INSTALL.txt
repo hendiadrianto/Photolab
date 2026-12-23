@@ -1,0 +1,22 @@
+REMBRANDT — BATCH BEFORE / AFTER REVIEW
+
+This update adds a Batch Before / After review action to the Library multi-selection menu.
+
+How to install:
+1. Quit Rembrandt.
+2. Back up your current project folder.
+3. Extract this ZIP into the project root (the folder containing package.json), allowing replacement of src/main.js, src/library.js and styles.css. It also adds src/batch-review.js.
+4. In Terminal, from the project root, run:
+   npm run check
+   npm run desktop:dev
+
+How to use:
+1. Open Library and select two or more photos.
+2. Open the selection's More menu.
+3. Choose “Batch Before / After (N)”.
+4. Rembrandt renders each original and edited preview sequentially. Close the viewer to cancel remaining renders.
+
+Notes:
+- Previews are JPEGs with a 640 px long edge, intended for visual review, not final export.
+- The master/source photos are not modified by opening the review.
+- The feature uses the existing render/export engine and the selected photos' saved edit settings.

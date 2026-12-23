@@ -1,0 +1,12 @@
+PATCH DEPENDENCY UPDATE
+
+Ekstrak isi ZIP ini ke folder root project Rembrandt (folder yang berisi package.json).
+Pilih merge/replace jika diminta. Arsip ini mencakup file fitur Color Match beserta
+seluruh dependency relatif yang ditemukan secara rekursif dari source ZIP yang tersedia.
+
+Setelah ekstrak:
+  cd ~/Documents/Github/rembrandt
+  npm run check
+
+Catatan: ini melengkapi import relatif yang terdeteksi, bukan jaminan build/runtime
+berhasil. Jika masih ada error, kirim output lengkapnya.

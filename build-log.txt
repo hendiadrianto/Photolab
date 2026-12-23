@@ -1,0 +1,1123 @@
+
+> rembrandt@0.3.36 desktop:dev
+> tauri dev
+
+     Running BeforeDevCommand (`node scripts/build-web.mjs`)
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info Watching /Users/Administrator/Documents/Github/rembrandt/src-tauri for changes...
+dist/ ready
+[1m[92m   Compiling[0m lumen v0.3.36 (/Users/Administrator/Documents/Github/rembrandt/src-tauri)
+[1m[92m   Compiling[0m wgpu v30.0.1
+[1m[96m    Building[0m [=======================> ] 672/676: lumen(build), wgpu          [K[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/tables/cameralist.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/tables/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/fuji_compressed.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/crx.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/fp_dng.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/decoders_libraw.cpp:18:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/libraw_c_api.cpp:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/libraw_datastream.cpp:26:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/cf74d9f93dced437-libraw_c_api.o" "-c" "../native/LibRaw/src/libraw_c_api.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/cf74d9f93dced437-libraw_datastream.o" "-c" "../native/LibRaw/src/libraw_datastream.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-cameralist.o" "-c" "../native/LibRaw/src/tables/cameralist.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-fp_dng.o" "-c" "../native/LibRaw/src/decoders/fp_dng.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-decoders_libraw.o" "-c" "../native/LibRaw/src/decoders/decoders_libraw.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-fuji_compressed.o" "-c" "../native/LibRaw/src/decoders/fuji_compressed.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-crx.o" "-c" "../native/LibRaw/src/decoders/crx.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/unpack.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/unpack_thumb.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/init_close_utils.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/tables/colorconst.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/tables/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/utils_libraw.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/decoder_info.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/open.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-unpack.o" "-c" "../native/LibRaw/src/decoders/unpack.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-unpack_thumb.o" "-c" "../native/LibRaw/src/decoders/unpack_thumb.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-colorconst.o" "-c" "../native/LibRaw/src/tables/colorconst.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-init_close_utils.o" "-c" "../native/LibRaw/src/utils/init_close_utils.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-utils_libraw.o" "-c" "../native/LibRaw/src/utils/utils_libraw.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-decoder_info.o" "-c" "../native/LibRaw/src/utils/decoder_info.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-open.o" "-c" "../native/LibRaw/src/utils/open.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/phaseone_processing.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/thumb_utils.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/write/tiff_writer.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/write/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/preprocessing/subtract_black.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/preprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/postprocessing_utils.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/postprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/dcraw_process.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/postprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-subtract_black.o" "-c" "../native/LibRaw/src/preprocessing/subtract_black.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-phaseone_processing.o" "-c" "../native/LibRaw/src/utils/phaseone_processing.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-thumb_utils.o" "-c" "../native/LibRaw/src/utils/thumb_utils.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c059acdeada83166-tiff_writer.o" "-c" "../native/LibRaw/src/write/tiff_writer.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/preprocessing/raw2image.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/preprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-postprocessing_utils.o" "-c" "../native/LibRaw/src/postprocessing/postprocessing_utils.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-dcraw_process.o" "-c" "../native/LibRaw/src/postprocessing/dcraw_process.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-raw2image.o" "-c" "../native/LibRaw/src/preprocessing/raw2image.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/mem_image.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/src/postprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    23 | #include <new>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/read_utils.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/curves.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-mem_image.o" "-c" "../native/LibRaw/src/postprocessing/mem_image.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-read_utils.o" "-c" "../native/LibRaw/src/utils/read_utils.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-curves.o" "-c" "../native/LibRaw/src/utils/curves.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/utils_dcraw.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/utils/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-utils_dcraw.o" "-c" "../native/LibRaw/src/utils/utils_dcraw.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/tables/colordata.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/tables/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/canon_600.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-colordata.o" "-c" "../native/LibRaw/src/tables/colordata.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/decoders_dcraw.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-canon_600.o" "-c" "../native/LibRaw/src/decoders/canon_600.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-decoders_dcraw.o" "-c" "../native/LibRaw/src/decoders/decoders_dcraw.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/decoders_libraw_dcrdefs.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/generic.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/kodak_decoders.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/dng.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-decoders_libraw_dcrdefs.o" "-c" "../native/LibRaw/src/decoders/decoders_libraw_dcrdefs.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-generic.o" "-c" "../native/LibRaw/src/decoders/generic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-kodak_decoders.o" "-c" "../native/LibRaw/src/decoders/kodak_decoders.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-dng.o" "-c" "../native/LibRaw/src/decoders/dng.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/smal.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/load_mfbacks.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-smal.o" "-c" "../native/LibRaw/src/decoders/smal.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-load_mfbacks.o" "-c" "../native/LibRaw/src/decoders/load_mfbacks.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/sony.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/samsung.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/nikon.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-sony.o" "-c" "../native/LibRaw/src/metadata/sony.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/cr3_parser.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/canon.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-samsung.o" "-c" "../native/LibRaw/src/metadata/samsung.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-nikon.o" "-c" "../native/LibRaw/src/metadata/nikon.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-cr3_parser.o" "-c" "../native/LibRaw/src/metadata/cr3_parser.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-canon.o" "-c" "../native/LibRaw/src/metadata/canon.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/epson.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/olympus.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-epson.o" "-c" "../native/LibRaw/src/metadata/epson.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-olympus.o" "-c" "../native/LibRaw/src/metadata/olympus.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/leica.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/fuji.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/adobepano.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-leica.o" "-c" "../native/LibRaw/src/metadata/leica.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/pentax.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/p1.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-adobepano.o" "-c" "../native/LibRaw/src/metadata/adobepano.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-fuji.o" "-c" "../native/LibRaw/src/metadata/fuji.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-pentax.o" "-c" "../native/LibRaw/src/metadata/pentax.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-p1.o" "-c" "../native/LibRaw/src/metadata/p1.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/makernotes.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/exif_gps.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-makernotes.o" "-c" "../native/LibRaw/src/metadata/makernotes.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-exif_gps.o" "-c" "../native/LibRaw/src/metadata/exif_gps.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/kodak.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/tiff.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/ciff.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/mediumformat.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/minolta.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-kodak.o" "-c" "../native/LibRaw/src/metadata/kodak.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-ciff.o" "-c" "../native/LibRaw/src/metadata/ciff.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-mediumformat.o" "-c" "../native/LibRaw/src/metadata/mediumformat.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-minolta.o" "-c" "../native/LibRaw/src/metadata/minolta.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-tiff.o" "-c" "../native/LibRaw/src/metadata/tiff.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/identify_tools.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/hasselblad_model.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-identify_tools.o" "-c" "../native/LibRaw/src/metadata/identify_tools.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-hasselblad_model.o" "-c" "../native/LibRaw/src/metadata/hasselblad_model.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/normalize_model.cpp:16:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/tables/wblists.cpp:15:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/tables/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/identify.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/misc_parsers.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/postprocessing_aux.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-wblists.o" "-c" "../native/LibRaw/src/tables/wblists.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-normalize_model.o" "-c" "../native/LibRaw/src/metadata/normalize_model.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-postprocessing_aux.o" "-c" "../native/LibRaw/src/postprocessing/postprocessing_aux.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-misc_parsers.o" "-c" "../native/LibRaw/src/metadata/misc_parsers.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-identify.o" "-c" "../native/LibRaw/src/metadata/identify.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/postprocessing_utils_dcrdefs.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/aspect_ratio.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/postprocessing/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-postprocessing_utils_dcrdefs.o" "-c" "../native/LibRaw/src/postprocessing/postprocessing_utils_dcrdefs.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-aspect_ratio.o" "-c" "../native/LibRaw/src/postprocessing/aspect_ratio.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/misc_demosaic.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/xtrans_demosaic.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/ahd_demosaic.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/dht_demosaic.cpp:25:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/../../internal/dmp_include.h:21:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-xtrans_demosaic.o" "-c" "../native/LibRaw/src/demosaic/xtrans_demosaic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-misc_demosaic.o" "-c" "../native/LibRaw/src/demosaic/misc_demosaic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/aahd_demosaic.cpp:18:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/../../internal/dmp_include.h:21:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-ahd_demosaic.o" "-c" "../native/LibRaw/src/demosaic/ahd_demosaic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-dht_demosaic.o" "-c" "../native/LibRaw/src/demosaic/dht_demosaic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-aahd_demosaic.o" "-c" "../native/LibRaw/src/demosaic/aahd_demosaic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/dcb_demosaic.cpp:42:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/write/file_write.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/write/../../internal/dcraw_defs.h:22:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c059acdeada83166-file_write.o" "-c" "../native/LibRaw/src/write/file_write.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: ../native/lumen_raw_native.cpp:11:10: fatal error: 'algorithm' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    11 | #include <algorithm>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-dcb_demosaic.o" "-c" "../native/LibRaw/src/demosaic/dcb_demosaic.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/write/apply_profile.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/write/../../internal/dcraw_fileio_defs.h:21:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/preprocessing/ext_preprocess.cpp:19:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/src/preprocessing/../../internal/dcraw_fileio_defs.h:21:
+[1m[33mwarning[0m: lumen@0.3.36: In file included from ../native/LibRaw/libraw/libraw.h:82:
+[1m[33mwarning[0m: lumen@0.3.36: ../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+[1m[33mwarning[0m: lumen@0.3.36:    48 | #include <fstream>
+[1m[33mwarning[0m: lumen@0.3.36:       |          ^~~~~~~~~
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/21387e24b8290bf7-lumen_raw_native.o" "-c" "../native/lumen_raw_native.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c059acdeada83166-apply_profile.o" "-c" "../native/LibRaw/src/write/apply_profile.cpp"
+[1m[33mwarning[0m: lumen@0.3.36: 1 error generated.
+[1m[33mwarning[0m: lumen@0.3.36: ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-ext_preprocess.o" "-c" "../native/LibRaw/src/preprocessing/ext_preprocess.cpp"
+[1m[91merror[0m: failed to run custom build command for `lumen v0.3.36 (/Users/Administrator/Documents/Github/rembrandt/src-tauri)`
+
+Caused by:
+  process didn't exit successfully: `/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-33af7df5884dd7b0/build-script-build` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-env-changed=CC_FORCE_DISABLE
+  CC_FORCE_DISABLE = None
+  cargo:rerun-if-env-changed=CXX_x86_64-apple-darwin
+  CXX_x86_64-apple-darwin = None
+  cargo:rerun-if-env-changed=CXX_x86_64_apple_darwin
+  CXX_x86_64_apple_darwin = None
+  cargo:rerun-if-env-changed=HOST_CXX
+  HOST_CXX = None
+  cargo:rerun-if-env-changed=CXX
+  CXX = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:rerun-if-env-changed=CPATH
+  cargo:rerun-if-env-changed=C_INCLUDE_PATH
+  cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+  cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+  cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+  cargo:rerun-if-env-changed=COMPILER_PATH
+  cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+  cargo:rerun-if-env-changed=CCC_OVERRIDE_OPTIONS
+  cargo:rerun-if-env-changed=CLANG_NO_DEFAULT_CONFIG
+  cargo:rerun-if-env-changed=DEVELOPER_DIR
+  cargo:rerun-if-env-changed=TOOLCHAINS
+  cargo:rerun-if-env-changed=SDKROOT
+  cargo:rerun-if-env-changed=RC_DEBUG_OPTIONS
+  cargo:rerun-if-env-changed=RC_DEBUG_PREFIX_MAP
+  cargo:rerun-if-env-changed=MACOSX_DEPLOYMENT_TARGET
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  MACOSX_DEPLOYMENT_TARGET = None
+  cargo:rerun-if-env-changed=CXXFLAGS
+  CXXFLAGS = None
+  cargo:rerun-if-env-changed=HOST_CXXFLAGS
+  HOST_CXXFLAGS = None
+  cargo:rerun-if-env-changed=CXXFLAGS_x86_64_apple_darwin
+  CXXFLAGS_x86_64_apple_darwin = None
+  cargo:rerun-if-env-changed=CXXFLAGS_x86_64-apple-darwin
+  CXXFLAGS_x86_64-apple-darwin = None
+  cargo:warning=In file included from ../native/LibRaw/src/tables/cameralist.cpp:15:
+  cargo:warning=../native/LibRaw/src/tables/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/fuji_compressed.cpp:19:
+  cargo:warning=../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/crx.cpp:19:
+  cargo:warning=../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/fp_dng.cpp:15:
+  cargo:warning=../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/decoders_libraw.cpp:18:
+  cargo:warning=../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/libraw_c_api.cpp:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/libraw_datastream.cpp:26:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/cf74d9f93dced437-libraw_c_api.o" "-c" "../native/LibRaw/src/libraw_c_api.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/cf74d9f93dced437-libraw_datastream.o" "-c" "../native/LibRaw/src/libraw_datastream.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-cameralist.o" "-c" "../native/LibRaw/src/tables/cameralist.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-fp_dng.o" "-c" "../native/LibRaw/src/decoders/fp_dng.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-decoders_libraw.o" "-c" "../native/LibRaw/src/decoders/decoders_libraw.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-fuji_compressed.o" "-c" "../native/LibRaw/src/decoders/fuji_compressed.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-crx.o" "-c" "../native/LibRaw/src/decoders/crx.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/unpack.cpp:15:
+  cargo:warning=../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/unpack_thumb.cpp:15:
+  cargo:warning=../native/LibRaw/src/decoders/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/init_close_utils.cpp:16:
+  cargo:warning=../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/tables/colorconst.cpp:15:
+  cargo:warning=../native/LibRaw/src/tables/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/utils_libraw.cpp:16:
+  cargo:warning=../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/decoder_info.cpp:15:
+  cargo:warning=../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/open.cpp:16:
+  cargo:warning=../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-unpack.o" "-c" "../native/LibRaw/src/decoders/unpack.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-unpack_thumb.o" "-c" "../native/LibRaw/src/decoders/unpack_thumb.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-colorconst.o" "-c" "../native/LibRaw/src/tables/colorconst.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-init_close_utils.o" "-c" "../native/LibRaw/src/utils/init_close_utils.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-utils_libraw.o" "-c" "../native/LibRaw/src/utils/utils_libraw.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-decoder_info.o" "-c" "../native/LibRaw/src/utils/decoder_info.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-open.o" "-c" "../native/LibRaw/src/utils/open.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/utils/phaseone_processing.cpp:19:
+  cargo:warning=../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/thumb_utils.cpp:16:
+  cargo:warning=../native/LibRaw/src/utils/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/write/tiff_writer.cpp:19:
+  cargo:warning=../native/LibRaw/src/write/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/preprocessing/subtract_black.cpp:16:
+  cargo:warning=../native/LibRaw/src/preprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/postprocessing_utils.cpp:15:
+  cargo:warning=../native/LibRaw/src/postprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/dcraw_process.cpp:15:
+  cargo:warning=../native/LibRaw/src/postprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-subtract_black.o" "-c" "../native/LibRaw/src/preprocessing/subtract_black.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-phaseone_processing.o" "-c" "../native/LibRaw/src/utils/phaseone_processing.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-thumb_utils.o" "-c" "../native/LibRaw/src/utils/thumb_utils.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c059acdeada83166-tiff_writer.o" "-c" "../native/LibRaw/src/write/tiff_writer.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/preprocessing/raw2image.cpp:16:
+  cargo:warning=../native/LibRaw/src/preprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-postprocessing_utils.o" "-c" "../native/LibRaw/src/postprocessing/postprocessing_utils.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-dcraw_process.o" "-c" "../native/LibRaw/src/postprocessing/dcraw_process.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-raw2image.o" "-c" "../native/LibRaw/src/preprocessing/raw2image.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/mem_image.cpp:15:
+  cargo:warning=../native/LibRaw/src/postprocessing/../../internal/libraw_cxx_defs.h:23:10: fatal error: 'new' file not found
+  cargo:warning=   23 | #include <new>
+  cargo:warning=      |          ^~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/read_utils.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/utils/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/utils/curves.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/utils/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-mem_image.o" "-c" "../native/LibRaw/src/postprocessing/mem_image.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-read_utils.o" "-c" "../native/LibRaw/src/utils/read_utils.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-curves.o" "-c" "../native/LibRaw/src/utils/curves.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/utils/utils_dcraw.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/utils/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/589c972532b5899b-utils_dcraw.o" "-c" "../native/LibRaw/src/utils/utils_dcraw.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/tables/colordata.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/tables/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/canon_600.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-colordata.o" "-c" "../native/LibRaw/src/tables/colordata.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/decoders_dcraw.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-canon_600.o" "-c" "../native/LibRaw/src/decoders/canon_600.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-decoders_dcraw.o" "-c" "../native/LibRaw/src/decoders/decoders_dcraw.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/decoders_libraw_dcrdefs.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/generic.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/kodak_decoders.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/dng.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-decoders_libraw_dcrdefs.o" "-c" "../native/LibRaw/src/decoders/decoders_libraw_dcrdefs.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-generic.o" "-c" "../native/LibRaw/src/decoders/generic.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-kodak_decoders.o" "-c" "../native/LibRaw/src/decoders/kodak_decoders.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-dng.o" "-c" "../native/LibRaw/src/decoders/dng.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/smal.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/load_mfbacks.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/decoders/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-smal.o" "-c" "../native/LibRaw/src/decoders/smal.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/13537ecb54e932de-load_mfbacks.o" "-c" "../native/LibRaw/src/decoders/load_mfbacks.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/sony.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/samsung.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/nikon.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-sony.o" "-c" "../native/LibRaw/src/metadata/sony.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/cr3_parser.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/canon.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-samsung.o" "-c" "../native/LibRaw/src/metadata/samsung.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-nikon.o" "-c" "../native/LibRaw/src/metadata/nikon.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-cr3_parser.o" "-c" "../native/LibRaw/src/metadata/cr3_parser.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-canon.o" "-c" "../native/LibRaw/src/metadata/canon.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/epson.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/olympus.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-epson.o" "-c" "../native/LibRaw/src/metadata/epson.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-olympus.o" "-c" "../native/LibRaw/src/metadata/olympus.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/leica.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/fuji.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/adobepano.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=1 error generated.
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-leica.o" "-c" "../native/LibRaw/src/metadata/leica.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/pentax.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/p1.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-adobepano.o" "-c" "../native/LibRaw/src/metadata/adobepano.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-fuji.o" "-c" "../native/LibRaw/src/metadata/fuji.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-pentax.o" "-c" "../native/LibRaw/src/metadata/pentax.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-p1.o" "-c" "../native/LibRaw/src/metadata/p1.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/makernotes.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/exif_gps.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-makernotes.o" "-c" "../native/LibRaw/src/metadata/makernotes.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-exif_gps.o" "-c" "../native/LibRaw/src/metadata/exif_gps.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/kodak.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/tiff.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/ciff.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/mediumformat.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/minolta.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-kodak.o" "-c" "../native/LibRaw/src/metadata/kodak.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-ciff.o" "-c" "../native/LibRaw/src/metadata/ciff.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-mediumformat.o" "-c" "../native/LibRaw/src/metadata/mediumformat.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-minolta.o" "-c" "../native/LibRaw/src/metadata/minolta.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-tiff.o" "-c" "../native/LibRaw/src/metadata/tiff.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/identify_tools.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/hasselblad_model.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-identify_tools.o" "-c" "../native/LibRaw/src/metadata/identify_tools.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-hasselblad_model.o" "-c" "../native/LibRaw/src/metadata/hasselblad_model.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/normalize_model.cpp:16:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/tables/wblists.cpp:15:
+  cargo:warning=In file included from ../native/LibRaw/src/tables/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/identify.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/misc_parsers.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/metadata/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/postprocessing_aux.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5bc7e3a786cc9b45-wblists.o" "-c" "../native/LibRaw/src/tables/wblists.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-normalize_model.o" "-c" "../native/LibRaw/src/metadata/normalize_model.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-postprocessing_aux.o" "-c" "../native/LibRaw/src/postprocessing/postprocessing_aux.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-misc_parsers.o" "-c" "../native/LibRaw/src/metadata/misc_parsers.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/ed117638a9acc0e0-identify.o" "-c" "../native/LibRaw/src/metadata/identify.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/postprocessing_utils_dcrdefs.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/aspect_ratio.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/postprocessing/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-postprocessing_utils_dcrdefs.o" "-c" "../native/LibRaw/src/postprocessing/postprocessing_utils_dcrdefs.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/5ca1e232b34ee75c-aspect_ratio.o" "-c" "../native/LibRaw/src/postprocessing/aspect_ratio.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/misc_demosaic.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/xtrans_demosaic.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/ahd_demosaic.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/dht_demosaic.cpp:25:
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/../../internal/dmp_include.h:21:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-xtrans_demosaic.o" "-c" "../native/LibRaw/src/demosaic/xtrans_demosaic.cpp"
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-misc_demosaic.o" "-c" "../native/LibRaw/src/demosaic/misc_demosaic.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/aahd_demosaic.cpp:18:
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/../../internal/dmp_include.h:21:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-ahd_demosaic.o" "-c" "../native/LibRaw/src/demosaic/ahd_demosaic.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-dht_demosaic.o" "-c" "../native/LibRaw/src/demosaic/dht_demosaic.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-aahd_demosaic.o" "-c" "../native/LibRaw/src/demosaic/aahd_demosaic.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/dcb_demosaic.cpp:42:
+  cargo:warning=In file included from ../native/LibRaw/src/demosaic/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/write/file_write.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/write/../../internal/dcraw_defs.h:22:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c059acdeada83166-file_write.o" "-c" "../native/LibRaw/src/write/file_write.cpp"
+  cargo:warning=../native/lumen_raw_native.cpp:11:10: fatal error: 'algorithm' file not found
+  cargo:warning=   11 | #include <algorithm>
+  cargo:warning=      |          ^~~~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c56db03d52e86e5d-dcb_demosaic.o" "-c" "../native/LibRaw/src/demosaic/dcb_demosaic.cpp"
+  cargo:warning=In file included from ../native/LibRaw/src/write/apply_profile.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/write/../../internal/dcraw_fileio_defs.h:21:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=In file included from ../native/LibRaw/src/preprocessing/ext_preprocess.cpp:19:
+  cargo:warning=In file included from ../native/LibRaw/src/preprocessing/../../internal/dcraw_fileio_defs.h:21:
+  cargo:warning=In file included from ../native/LibRaw/libraw/libraw.h:82:
+  cargo:warning=../native/LibRaw/libraw/libraw_datastream.h:48:10: fatal error: 'fstream' file not found
+  cargo:warning=   48 | #include <fstream>
+  cargo:warning=      |          ^~~~~~~~~
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/21387e24b8290bf7-lumen_raw_native.o" "-c" "../native/lumen_raw_native.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/c059acdeada83166-apply_profile.o" "-c" "../native/LibRaw/src/write/apply_profile.cpp"
+  cargo:warning=1 error generated.
+  cargo:warning=ToolExecError: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-ext_preprocess.o" "-c" "../native/LibRaw/src/preprocessing/ext_preprocess.cpp"
+
+  --- stderr
+
+
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): "c++" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "--target=x86_64-apple-macosx" "-mmacosx-version-min=15.2" "-I" "../native/LibRaw" "-w" "-DNO_LCMS" "-DNO_JASPER" "-DNO_JPEG" "-o" "/Users/Administrator/Documents/Github/rembrandt/src-tauri/target/debug/build/lumen-b5ff9a5ecc8f62a4/out/1c902003919c1c14-ext_preprocess.o" "-c" "../native/LibRaw/src/preprocessing/ext_preprocess.cpp"
+
+
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+[1m[96m    Building[0m [=======================> ] 673/676: wgpu                        [K

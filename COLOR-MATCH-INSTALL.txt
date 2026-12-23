@@ -1,0 +1,30 @@
+REMBRANDT — REFERENCE COLOR MATCH PATCH
+
+This patch adds a local/offline Reference Color Match control inside Edit > Color.
+
+WHAT IT DOES
+- Choose a local reference image (JPEG/PNG/WebP supported by the browser).
+- Analyze its median exposure and neutral mid-tone color cast in Oklab.
+- Render the current Rembrandt photo at a small preview size and solve exposure,
+  temperature and tint using the existing consistent.js solver.
+- Apply the correction at 0–100% strength, with Undo support through Rembrandt history.
+- Reset match restores exposure/temperature/tint to the values immediately before Apply.
+
+This is a first working version, not a full per-channel/histogram/LUT transfer. It does not
+match local lighting, subject-specific colors, saturation curves or individual objects.
+All analysis is local; the reference file is not uploaded.
+
+INSTALL
+1. Quit Rembrandt.
+2. Back up the current project folder.
+3. Extract this ZIP into the Rembrandt project root, preserving folder paths and allowing
+   replacement of src/panel-edit.js and styles.css.
+4. Confirm src/reference-match.js is added.
+5. From the project root run: npm run check
+6. Launch: npm run desktop:dev
+7. Open a photo, expand Edit > Color, then use Reference Color Match.
+
+PATCH VALIDATION
+- npm run check: 116 files OK
+- node src/camera-match.js: passed
+- node src/consistent.js: passed
