@@ -96,6 +96,20 @@ export function buildMaskPanel(app) {
   const root = el('div', { class: 'panel-view' });
   let reg = [];
 
+  const quickBrush = (name, adj) => {
+    const m = newMask('brush', app.img.aspect, app.params.masks.length + 1);
+    m.name = name;
+    m.adj = { ...maskAdjDefaults(), ...adj };
+    app.params.masks.push(m);
+    app.state.activeMaskId = m.id;
+    app.state.activeComp = 0;
+    app.state.showOverlay = true;
+    app.commit();
+    app.rebuildPanel();
+    app.requestRender();
+    app.toast(`${name} ready — paint on the photo`);
+  };
+
   function rebuild() {
     root.textContent = '';
     reg = [];
@@ -104,6 +118,10 @@ export function buildMaskPanel(app) {
     // ---- create
     const newMenu = (e) => popMenu(e.currentTarget, [
       ...(aiOn() ? [{ head: 'Found by AI' }, ...AI_TYPES.map((t) => ({ label: COMP_LABELS[t], icon: t, onClick: () => addMask(app, t) })), { sep: true }] : []),
+      { head: 'Quick light' },
+      { label: 'Dodge · Lighten', icon: 'sun', onClick: () => quickBrush('Dodge · Lighten', { exposure: 0.35, shadows: 12 }) },
+      { label: 'Burn · Darken', icon: 'sun', onClick: () => quickBrush('Burn · Darken', { exposure: -0.35, highlights: -12 }) },
+      { sep: true },
       { head: 'Draw or select' }, ...TYPES.map((t) => ({ label: COMP_LABELS[t], icon: t, onClick: () => addMask(app, t) })),
     ]);
     const create = section('Masks', {
@@ -113,7 +131,12 @@ export function buildMaskPanel(app) {
     if (!masks.length) {
       // One grid: AI selections first (marked), then the manual shapes.
       const tile = (t, ai) => el('button', { class: 'tile' + (ai ? ' ai' : ''), title: ai ? `${COMP_LABELS[t]} — found by AI on this device` : COMP_LABELS[t], onclick: () => addMask(app, t) }, icon(t), el('span', {}, SHORT[t]));
-      create.body.append(el('div', { class: 'tile-grid' }, (aiOn() ? AI_TYPES : []).map((t) => tile(t, true)), TYPES.filter((t) => t !== 'all').map((t) => tile(t, false)), tile('all', false)));
+      create.body.append(
+        el('div', { class: 'row-btns' },
+          button('Dodge', () => quickBrush('Dodge · Lighten', { exposure: 0.35, shadows: 12 }), 'sm ghost', 'sun'),
+          button('Burn', () => quickBrush('Burn · Darken', { exposure: -0.35, highlights: -12 }), 'sm ghost', 'sun')),
+        el('div', { class: 'tile-grid' }, (aiOn() ? AI_TYPES : []).map((t) => tile(t, true)), TYPES.filter((t) => t !== 'all').map((t) => tile(t, false)), tile('all', false)),
+      );
     }
 
     if (masks.length) {

@@ -1,12 +1,13 @@
 // Presets: hover to preview on the photo, click to apply. Thumbnails render with the real engine.
 import { el } from './util.js';
-import { section, iconButton, button, popMenu } from './ui.js';
+import { section, iconButton, button, popMenu, slider } from './ui.js';
 import { prefs, savePrefs } from './account.js';
 import { readRecipe } from './recipe.js';
 import { importPresetFiles } from './lrpresets.js';
 import { PRESETS, developSettings, withSettings } from './params.js';
 
 const KEY = 'lumen:presets';
+const FAV_KEY = 'lumen:preset-favorites';
 
 function loadUser() {
   try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
@@ -14,6 +15,13 @@ function loadUser() {
 function saveUser(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* storage full */ }
 }
+function loadFavorites() {
+  try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch { return new Set(); }
+}
+function saveFavorites(set) {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...set])); } catch { /* storage full */ }
+}
+const presetKey = (p) => p.id || `builtin:${p.group || ''}:${p.name}`;
 
 // Built-in presets followed by the user's own.
 export const allPresets = () => [...PRESETS, ...loadUser().map((p) => ({ ...p, group: p.lr ? lrGroup(p) : 'Your presets' }))];
@@ -30,20 +38,57 @@ const PRESET_BADGE = {
 export function buildPresetsPanel(app) {
   const root = el('div', { class: 'panel-view' });
   let cards = [];
+  let strength = 100;
+  let favoritesOnly = false;
+
+  // Scale only the strength of an edit, while keeping structural values such as
+  // grain size, vignette midpoint and grading hue intact.
+  function scaleSettings(settings, amount) {
+    const t = amount / 100;
+    const fixed = new Set(['size', 'roughness', 'midpoint', 'feather', 'radius', 'masking', 'h', 'focus', 'angle', 'blades', 'catseye']);
+    const walk = (value, key = '') => {
+      if (typeof value === 'number') return fixed.has(key) ? value : value * t;
+      if (Array.isArray(value)) {
+        if (key === 'master' || key === 'r' || key === 'g' || key === 'b') return value.map(([x, y]) => [x, x + (y - x) * t]);
+        return value.map((v) => typeof v === 'number' ? v * t : walk(v, key));
+      }
+      if (!value || typeof value !== 'object') return value;
+      if (key === 'bw') return t >= 0.5 ? value : false;
+      const out = {};
+      for (const [k, v] of Object.entries(value)) out[k] = walk(v, k);
+      return out;
+    };
+    return walk(settings);
+  }
+
+  const lookFor = (p) => {
+    const settings = scaleSettings(p.settings, strength);
+    // Keep adaptive Auto exposure outside the strength control: strength changes the
+    // creative look, not the photo-specific exposure fit.
+    return p.partial ? settings : app.presetLook({ ...p, settings });
+  };
 
   function card(p, user) {
     const cv = el('canvas', { class: 'preset-thumb', width: 1, height: 1 });
-    const c = el('button', { class: 'preset', title: `Apply ${p.name}` }, cv, el('span', { class: 'preset-name' }, p.name),
+    const favorite = loadFavorites().has(presetKey(p));
+    const star = iconButton('star', favorite ? 'Remove from favorites' : 'Add to favorites', (e) => {
+      e.stopPropagation();
+      const set = loadFavorites(), key = presetKey(p);
+      if (set.has(key)) set.delete(key); else set.add(key);
+      saveFavorites(set);
+      build();
+    }, 'sm preset-fav' + (favorite ? ' on' : ''));
+    const c = el('button', { class: 'preset', title: `Apply ${p.name}` }, cv, el('span', { class: 'preset-name' }, p.name), star,
       user ? iconButton('trash', 'Delete preset', (e) => {
         e.stopPropagation();
         saveUser(loadUser().filter((x) => x.id !== p.id));
         build();
       }, 'sm preset-del') : null);
-    c.addEventListener('mouseenter', () => app.previewSettings(app.presetLook(p)));
+    c.addEventListener('mouseenter', () => app.previewSettings(lookFor(p)));
     c.addEventListener('mouseleave', () => app.previewSettings(null));
     c.addEventListener('click', () => {
       app.previewSettings(null);
-      app.applySettings(app.presetLook(p), p.name);
+      app.applySettings(lookFor(p), `${p.name}${strength === 100 ? '' : ` · ${strength}%`}`);
     });
     cards.push({ cv, preset: p });
     return c;
@@ -81,11 +126,18 @@ export function buildPresetsPanel(app) {
       e.stopPropagation();
       popMenu(e.currentTarget, [
         { label: 'Fit presets to each photo', checked: prefs.adaptivePresets !== false, onClick: () => { prefs.adaptivePresets = prefs.adaptivePresets === false; savePrefs(); cards.forEach((c) => { c.done = false; }); renderThumbs(); app.toast(prefs.adaptivePresets ? 'Presets now start from each photo’s own exposure and tones' : 'Presets apply their exact values'); } },
+        { label: 'Show favorites only', checked: favoritesOnly, onClick: () => { favoritesOnly = !favoritesOnly; build(); } },
         { label: 'Use the look of a photo…', icon: 'photos', onClick: fromPhoto },
         { label: 'Import Lightroom presets…', icon: 'presets', onClick: importLr },
       ]);
     }, 'sm');
     const mine = section('Your presets', { id: 'presets-user', right: more, badge: { icon: 'save', color: 'linear-gradient(135deg,#34d399,#0ea5e9)' } });
+    const strengthCtl = slider({
+      label: 'Preset strength', min: 0, max: 100, def: 100, get: () => strength,
+      set: (v) => { strength = v; cards.forEach((c) => { c.done = false; }); app.requestRender(); renderThumbs(); },
+      format: (v) => `${Math.round(v)}%`,
+    });
+    mine.body.append(strengthCtl.el);
     const nameInput = el('input', { class: 'text-input', id: 'presetName', value: `My preset ${user.length + 1}`, spellcheck: 'false', 'aria-label': 'Preset name' });
     const save = () => {
       const name = nameInput.value.trim();
@@ -124,23 +176,25 @@ export function buildPresetsPanel(app) {
       input.click();
     };
     mine.body.append(open, form);
-    const own = user.filter((p) => !p.lr);
+    const visible = (p) => !favoritesOnly || loadFavorites().has(presetKey(p));
+    const own = user.filter((p) => !p.lr && visible(p));
     if (own.length) mine.body.append(el('div', { class: 'preset-grid' }, own.map((p) => card(p, true))));
     root.append(mine.el);
 
     // Imported Lightroom presets: one collapsed section per Lightroom group.
     const imported = user.filter((p) => p.lr);
     for (const g of [...new Set(imported.map(lrGroup))]) {
-      const list = imported.filter((p) => lrGroup(p) === g);
+      const list = imported.filter((p) => lrGroup(p) === g && visible(p));
+      if (!list.length) continue;
       const s = section(g, { id: 'presets-lr-' + g, open: false, badge: { icon: 'presets', color: 'linear-gradient(135deg,#31a8ff,#0a5bd6)' } });
       s.body.append(el('div', { class: 'preset-grid' }, list.map((p) => card(p, true))));
       root.append(s.el);
     }
 
-    const groups = [...new Set(PRESETS.map((p) => p.group))];
+    const groups = [...new Set(PRESETS.filter(visible).map((p) => p.group))];
     for (const g of groups) {
       const s = section(g, { id: 'presets-' + g, badge: PRESET_BADGE[g] || PRESET_BADGE.Color });
-      s.body.append(el('div', { class: 'preset-grid' }, PRESETS.filter((p) => p.group === g).map((p) => card(p, false))));
+      s.body.append(el('div', { class: 'preset-grid' }, PRESETS.filter((p) => p.group === g && visible(p)).map((p) => card(p, false))));
       root.append(s.el);
     }
     renderThumbs();
@@ -157,7 +211,7 @@ export function buildPresetsPanel(app) {
       while (c && (c.done || !c.cv.offsetParent)) c = cards[i++];
       if (!c) { app.requestRender(); return; }
       c.done = true;
-      const params = withSettings(app.params, app.presetLook(c.preset), app.img.aspect);
+      const params = withSettings(app.params, lookFor(c.preset), app.img.aspect);
       params.masks = [];
       const img = app.renderSmall(params, 144);
       if (img) {

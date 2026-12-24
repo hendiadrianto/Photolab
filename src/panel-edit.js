@@ -63,6 +63,10 @@ export function buildEditPanel(app) {
 
   const tools = el('div', { class: 'edit-tools' + (aiOn() ? '' : ' no-ai') },
     button('Auto', () => app.autoTone(), 'sm', 'wand'),
+    aiOn() ? Object.assign(button('Auto+', () => app.autoSubjectTone(), 'sm', 'sparkle'), { title: 'Auto tone with separate subject and background masks' }) : null,
+    aiOn() ? Object.assign(button('Auto Skin', () => app.autoSkin(), 'sm', 'person'), { title: 'Protect and soften skin tones with a People mask' }) : null,
+    button('Auto WB', () => app.autoWhiteBalance(), 'sm', 'drop'),
+    button('Auto Detail', () => app.autoDetail(), 'sm', 'detail'),
     aiOn() ? Object.assign(button('Like me', () => app.editLikeMe(), 'sm', 'sparkle'), { title: 'Edit like me: settings learned from the photos you’ve edited' }) : null,
     treatment.el,
     el('span', { class: 'grow' }),

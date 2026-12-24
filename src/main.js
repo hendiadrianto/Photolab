@@ -28,7 +28,7 @@ import * as batch from './batch.js';
 import * as adobe from './adobe.js';
 import { openExternal } from './account-online.js';
 import { startUpdateChecks, updateState } from './update-check.js';
-import { defaultParams, withSettings, developSettings, effectiveParams } from './params.js';
+import { defaultParams, withSettings, developSettings, effectiveParams, newMask, newComponent, maskAdjDefaults } from './params.js';
 import * as catalog from './catalog.js';
 import { buildLibrary } from './library.js';
 import { ring, fmtBytes } from './ring.js';
@@ -70,7 +70,7 @@ import { el, svgEl, clamp, clone, debounce, setPath, srgbToLinear, uid, warmDown
 import { icon } from './icons.js';
 import { sliderHooks, closeMenu, popMenu, button } from './ui.js';
 import { displayToScene, solveWhiteBalance, RAW_EV } from '../engine/src/color.js';
-import { toneBase, adapt } from './adapt.js';
+import { toneBase, whiteBalanceBase, noiseBase, maskedExposure, adapt } from './adapt.js';
 import { writeDNG } from './merge.js';
 import { expandFrame, EXPANDS } from './expand.js';
 import { readExif } from './exif.js';
@@ -214,6 +214,13 @@ const app = {
     this.requestRender();
   },
   undo() { const p = this.history.undo(); if (p) { this.restore(p); this.toast('Undo'); } },
+  undoBatch() {
+    const undo = this._batchUndo;
+    if (!undo) return;
+    this._batchUndo = null;
+    this._batchUndoLabel = '';
+    undo();
+  },
   redo() { const p = this.history.redo(); if (p) { this.restore(p); this.toast('Redo'); } },
 
   updateUndo() {
@@ -490,17 +497,135 @@ const app = {
   },
   userLooks: () => prefs.luts || [],
 
-  autoTone() {
+  autoTone({ commit = true, toast = true } = {}) {
     if (this.img) this.developFX?.play({ params: clone(this.params), hold: new Promise((r) => setTimeout(r, 120)), minHold: 120 });
     const s = this.images[this.cur]?.sample;
     if (!s) return;
     const p = this.params;
     Object.assign(p, toneBase(s));
     p.vibrance = Math.max(p.vibrance, 12);
+    if (commit) this.commit();
+    this.refreshPanel();
+    this.requestRender();
+    if (toast) this.toast('Auto settings applied');
+  },
+
+  async autoSubjectTone() {
+    const e = this.images[this.cur], s = e?.sample;
+    if (!s || !this.img) return;
+    if (!aiOn()) { this.toast('Enable on-device AI for Auto+ Subject'); return; }
+    this.autoTone({ commit: false, toast: false });
+    let subjectMap;
+    try { subjectMap = await ai.analyze(e, 'subject'); }
+    catch (err) {
+      this.commit();
+      this.toast(`Auto+ global fallback: ${err.message}`);
+      return;
+    }
+    const subjectExposure = maskedExposure(s, subjectMap);
+    // Replace only masks made by this command; hand-created masks remain untouched.
+    this.params.masks = (this.params.masks || []).filter((m) => !m.autoTone);
+    const subject = newMask('subject', this.img.aspect, this.params.masks.length + 1);
+    subject.name = 'Auto · Subject';
+    subject.autoTone = true;
+    subject.adj = { ...maskAdjDefaults(), exposure: subjectExposure, shadows: subjectExposure > 0 ? 10 : -4, highlights: subjectExposure < 0 ? -10 : -2 };
+    const background = newMask('background', this.img.aspect, this.params.masks.length + 2);
+    background.name = 'Auto · Background';
+    background.autoTone = true;
+    background.adj = {
+      ...maskAdjDefaults(),
+      exposure: subjectExposure > 0 ? -Math.min(0.22, subjectExposure * 0.42) : 0,
+      highlights: -14,
+      whites: -8,
+      saturation: -3,
+      dehaze: 2,
+    };
+    this.params.masks.push(subject, background);
     this.commit();
     this.refreshPanel();
     this.requestRender();
-    this.toast('Auto settings applied');
+    this.toast(`Auto+ Subject applied${subjectExposure ? ` · subject ${subjectExposure > 0 ? '+' : ''}${subjectExposure} EV` : ''}`);
+  },
+
+  async autoWhiteBalance() {
+    const s = this.images[this.cur]?.sample;
+    if (!s) return;
+    const e = this.images[this.cur];
+    let wb = null;
+    if (aiOn()) {
+      try {
+        this.toast('Analyzing skin for Auto WB…', { ms: 2500 });
+        const people = await ai.analyze(e, 'people');
+        const skin = people?.maps?.faceSkin;
+        if (skin && people.faces > 0) wb = whiteBalanceBase(s, { w: people.w, h: people.h, data: skin });
+      } catch { /* fall back to neutral pixels */ }
+    }
+    wb ||= whiteBalanceBase(s);
+    if (!wb.confidence) { this.toast('No reliable neutral area found for Auto WB'); return; }
+    // Keep the estimator conservative, but make a real cast visible after rounding.
+    this.params.temp = Math.round(clamp(wb.temp * 1.25, -80, 80));
+    this.params.tint = Math.round(clamp(wb.tint * 1.25, -55, 55));
+    this.commit();
+    this.refreshPanel();
+    this.requestRender();
+    this.toast(`Auto WB applied (${this.params.temp >= 0 ? '+' : ''}${this.params.temp} / ${this.params.tint >= 0 ? '+' : ''}${this.params.tint})`);
+  },
+
+  autoDetail() {
+    const e = this.images[this.cur], iso = Number(e?.meta?.iso || 0);
+    const noise = iso ? clamp(Math.log2(Math.max(iso, 100) / 200) / 4, 0, 1) : clamp(Math.max(0.18, noiseBase(e?.sample || { data: new Uint8Array(), w: 0, h: 0 }) * 1.4 + 0.08), 0, 1);
+    if (!iso && !e?.sample) { this.toast('No image data available for Auto Detail'); return; }
+    const level = Math.round(noise * 72);
+    this.params.nr = {
+      ...this.params.nr,
+      luma: Math.round(level),
+      chroma: Math.round(clamp(level * 0.72, 0, 55)),
+      speckle: Math.round(clamp(level * 0.45, 0, 35)),
+    };
+    this.params.sharpen = { ...this.params.sharpen, amount: Math.round(clamp(55 - level * 0.45, 18, 55)) };
+    this.commit();
+    this.refreshPanel();
+    this.requestRender();
+    this.toast(iso ? `Auto Detail applied for ISO ${Math.round(iso)} · NR ${Math.round(level)}` : `Auto Detail applied from image noise · NR ${Math.round(level)}`);
+  },
+
+  async autoSkin() {
+    const e = this.images[this.cur];
+    if (!e || !this.img) return;
+    if (!aiOn()) { this.toast('Enable on-device AI for Auto Skin'); return; }
+    this.toast('Analyzing skin…', { ms: 2500 });
+    let kind = 'person';
+    try {
+      await ai.analyze(e, 'people');
+    } catch (err) {
+      // People segmentation can be unavailable on older WebGL/CPU paths. A generic
+      // subject mask is a safe fallback, and still prevents the whole command failing.
+      try { await ai.analyze(e, 'subject'); kind = 'subject'; }
+      catch (fallbackErr) {
+        // Keep the feature useful when both segmentation models fail. This is a
+        // gentle global fallback rather than a misleading mask boundary.
+        this.params.saturation = clamp((this.params.saturation || 0) - 5, -100, 100);
+        this.params.texture = clamp((this.params.texture || 0) - 8, -100, 100);
+        this.params.clarity = clamp((this.params.clarity || 0) - 8, -100, 100);
+        this.commit(); this.refreshPanel(); this.requestRender();
+        this.toast('Auto Skin applied with global fallback (AI unavailable)');
+        return;
+      }
+    }
+    this.params.masks = (this.params.masks || []).filter((m) => !m.autoSkin);
+    const m = newMask(kind, this.img.aspect, this.params.masks.length + 1);
+    m.name = 'Auto · Skin';
+    m.autoSkin = true;
+    if (kind === 'person') m.comps = [{ ...newComponent('person', this.img.aspect), parts: ['faceSkin', 'bodySkin'] }];
+    if (kind === 'subject') m.comps[0].invert = false;
+    m.adj = { ...maskAdjDefaults(), highlights: -8, saturation: -8, texture: -12, clarity: -10 };
+    this.params.masks.push(m);
+    this.state.activeMaskId = m.id;
+    this.state.activeComp = 0;
+    this.commit();
+    this.refreshPanel();
+    this.requestRender();
+    this.toast(kind === 'person' ? 'Auto Skin applied' : 'Auto Skin applied with Subject fallback');
   },
 
   // ------------------------------------------------------------ view
@@ -2170,18 +2295,21 @@ function changeEdits(ids, fn, message) {
     else { touch(e, { params: p, edited: true }); queueSidecar(e); }
   };
   for (const e of list) apply(e, fn(editOf(e), photoAspect(e), e));
+  const undo = () => {
+    for (const [e, p] of before) apply(e, p);
+    refreshLibrary();
+    refreshThumbs(before.map(([e]) => e).filter((e) => e !== cur || !app.img));
+    app.toast('Undone');
+  };
+  app._batchUndo = undo;
+  app._batchUndoLabel = message?.includes('Auto') ? 'Undo Auto Album' : 'Undo last batch';
   refreshLibrary();
   renderStrip();
   refreshThumbs(list.filter((e) => e !== cur || !app.img));
   if (message) app.toast(message, {
     action: {
       label: 'Undo',
-      onClick: () => {
-        for (const [e, p] of before) apply(e, p);
-        refreshLibrary();
-        refreshThumbs(before.map(([e]) => e).filter((e) => e !== cur || !app.img));
-        app.toast('Undone');
-      },
+      onClick: () => app.undoBatch(),
     },
   });
 }
@@ -2211,6 +2339,14 @@ async function applyPresetTo(ids, preset, { quiet } = {}) {
     }
   }
   changeEdits(ids, (p, a, e) => withSettings(p, presetLook(preset, e), a), quiet ? '' : `Applied “${preset.name}” to ${plural(ids.length)}`);
+}
+
+// Apply the adaptive Auto look to a whole album. Each photo gets its own tonal
+// base, so a dark frame is not forced to match a bright frame's exposure.
+async function autoAlbum(ids) {
+  if (!ids?.length) return 0;
+  await applyPresetTo(ids, AUTO_LOOK, { quiet: false });
+  return ids.length;
 }
 
 // Adaptive presets: a preset's tones go on top of the photo's own starting point (adapt.js), so
@@ -3557,7 +3693,7 @@ function boot() {
   app.buildPanel();
   library = buildLibrary(app, {
     openInEditor, removePhotos, deletePhotos, keepOnDevice, syncAnyway, syncOn: () => cloud.cloud.available, setRating, setFlag, setLabel, editKeywords, makeVirtualCopy, findSimilar, mergePhotos, cullPhotos: queueCull, comparePhotos: (ids) => openCompare(byIds(ids), { setFlag, loadBitmap: async (e) => { const f = await originalFile(e); if (!f) throw new Error('the original isn’t on this device'); return (await decodeFile(f)).bitmap; } }), denoisePhotos: (ids) => app.denoise({ ids, strength: denoiseStrength() }), syncSettings, exportPhotos,
-    copyEdits: copyEditsFrom, pasteEdits: pasteEditsTo, resetEdits, photoMenu, presetMenu, pointAnchor, clipboard: batch.clipboard, describeClip: batch.describeClip,
+    copyEdits: copyEditsFrom, pasteEdits: pasteEditsTo, resetEdits, autoAlbum, undoBatch: () => app.undoBatch(), photoMenu, presetMenu, pointAnchor, clipboard: batch.clipboard, describeClip: batch.describeClip,
     importFiles: () => openImporter(),
     syncFolder: (f) => (f ? syncFolder(f) : addSyncedFolder()),
     unsyncFolder,

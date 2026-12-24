@@ -57,6 +57,7 @@ export function buildLibrary(app, api) {
   let renaming = null;
   let order = []; // photos in display order
   let similar = null; // { ref, list } while showing photos like one, most alike first
+  const autoAppliedAlbums = new Set();
 
   const albumView = () => (prefs.view.startsWith('album:') ? A.albumById(prefs.view.slice(6)) : null);
   const folderView = () => (prefs.view.startsWith('folder:') ? F.folderById(prefs.view.slice(7)) : null);
@@ -70,7 +71,16 @@ export function buildLibrary(app, api) {
     if (prefs.view === 'albums') return 'Albums';
     return (SMART.find((s) => s.id === prefs.view) || SMART[0]).name;
   }
-  const setView = (v) => { similar = null; prefs.view = v; savePrefs(); selected.clear(); side.parentElement?.classList.remove('side-open'); refresh(); api.stripChanged(); content.scrollTop = 0; };
+  const setView = (v) => {
+    similar = null; prefs.view = v; savePrefs(); selected.clear(); side.parentElement?.classList.remove('side-open'); refresh(); api.stripChanged(); content.scrollTop = 0;
+    const id = v.startsWith('album:') ? v.slice(6) : '';
+    const a = id && A.albumById(id);
+    if (a && prefs.autoAlbumOnOpen && !autoAppliedAlbums.has(id) && api.autoAlbum) {
+      autoAppliedAlbums.add(id);
+      const ids = albumPhotos(a).map((e) => e.id);
+        api.autoAlbum(ids).catch((err) => app.toast(`Auto album failed: ${err.message}`));
+    }
+  };
   const ids = () => [...selected];
   const keysOf = (list) => { const want = new Set(list); return app.images.filter((x) => want.has(x.id)).map((x) => x.key); };
 
@@ -102,6 +112,12 @@ export function buildLibrary(app, api) {
   function albumMenu(a) {
     return [
       { label: 'Rename', icon: 'pencil', onClick: () => { renaming = a.id; refresh(); } },
+      { label: 'Auto Edit album', icon: 'wand', onClick: () => {
+        const ids = albumPhotos(a).map((e) => e.id);
+        if (!ids.length) { app.toast('This album has no photos'); return; }
+        api.autoAlbum?.(ids).catch((err) => app.toast(`Auto album failed: ${err.message}`));
+      } },
+      { label: 'Auto Edit when opening', icon: 'wand', checked: !!prefs.autoAlbumOnOpen, onClick: () => { prefs.autoAlbumOnOpen = !prefs.autoAlbumOnOpen; savePrefs(); app.toast(prefs.autoAlbumOnOpen ? 'Auto Edit will run when an album is opened' : 'Auto Edit on album open disabled'); } },
       { label: 'Share album…', icon: 'share', onClick: () => api.share(albumPhotos(a).map((x) => x.id), a.name) },
       { label: 'Export album…', icon: 'export', onClick: () => api.exportPhotos(albumPhotos(a).map((x) => x.id)) },
       { sep: true },
@@ -299,6 +315,12 @@ export function buildLibrary(app, api) {
       el('span', { class: 'grow' }),
       prefs.view !== 'albums' ? el('span', { class: 'search-wrap' }, icon('search'), search) : null,
       a ? button('Share', () => api.share(albumPhotos(a).map((x) => x.id), a.name), 'sm ghost', 'share') : null,
+      app._batchUndo ? button(app._batchUndoLabel || 'Undo last batch', () => api.undoBatch?.(), 'sm ghost', 'undo') : null,
+      a ? button('Auto Album', () => {
+        const ids = albumPhotos(a).map((e) => e.id);
+        if (!ids.length) { app.toast('This album has no photos'); return; }
+        api.autoAlbum?.(ids).catch((err) => app.toast(`Auto album failed: ${err.message}`));
+      }, 'sm ghost', 'wand') : null,
       a ? iconButton('more', 'Album options', (ev) => popMenu(ev.currentTarget, albumMenu(a)), 'sm') : null,
       prefs.view === 'albums' ? button('New album', () => newAlbum(), 'sm ghost', 'plus') : null,
       prefs.view !== 'albums' && total ? button(sortLabel(), sortMenu, 'sm ghost lib-sort', 'sort') : null,
