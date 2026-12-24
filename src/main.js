@@ -3308,7 +3308,64 @@ $('btnExport').addEventListener('click', () => {
   }
   openExport(app);
 });
-document.querySelectorAll('[data-mode-btn]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modeBtn)));
+// Main navigation: route to existing editor and library features.
+const activateMainNav = (active) => {
+  document.querySelectorAll('.modes .mode-btn').forEach((b) => {
+    b.classList.toggle('on', b === active);
+  });
+};
+
+document.querySelectorAll('[data-mode-btn]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const mode = b.dataset.modeBtn;
+    setMode(mode);
+    if (mode === 'edit') app.setTool('edit');
+    activateMainNav(b);
+  });
+});
+
+document.querySelectorAll('[data-nav-action]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const action = b.dataset.navAction;
+
+    if (action === 'color-match') {
+      setMode('edit');
+      app.setTool('edit');
+      activateMainNav(b);
+
+      requestAnimationFrame(() => {
+        const target = $('referenceColorMatch');
+        const section = target?.closest('.sec[data-id="color"]');
+
+        if (!target || !section) {
+          app.toast('Open a photo first to use Color Match');
+          return;
+        }
+
+        if (!section.classList.contains('open')) {
+          section.querySelector('.sec-head')?.click();
+        }
+
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      return;
+    }
+
+    if (action === 'presets') {
+      setMode('edit');
+      app.setTool('presets');
+      activateMainNav(b);
+      return;
+    }
+
+    if (action === 'batch') {
+      setMode('library');
+      activateMainNav(b);
+    }
+  });
+});
 $('btnFit').addEventListener('click', () => app.fitView(true));
 
 // Navigator & presets side panel (desktop). Hidden or shown with N; remembered.
@@ -3442,6 +3499,13 @@ function syncClip() {
   $('clipLo').classList.toggle('on', app.state.clip);
   app.requestRender();
 }
+const previewBtn = $('btnPreview');
+previewBtn?.addEventListener('click', () => {
+  const active = document.body.classList.toggle('preview-mode');
+  previewBtn.textContent = active ? 'Edit' : 'Preview';
+  previewBtn.title = active ? 'Kembali ke pengaturan edit' : 'Preview foto layar penuh';
+});
+
 const beforeBtn = $('btnBefore');
 function setCompare(mode) {
   app.state.compare = mode;

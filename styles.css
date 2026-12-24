@@ -1659,3 +1659,309 @@ body[data-mode="edit"] .pp-card.pp-job { bottom: auto; }
   min-width: 0;
   justify-content: center;
 }
+
+/* PhotoLab mobile main navigation */
+@media (max-width: 860px) {
+  .topbar {
+    overflow: hidden;
+  }
+
+  .modes {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modes::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mode-btn {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .top-actions {
+    flex: 0 0 auto;
+    gap: 3px;
+  }
+}
+
+/* PhotoLab mobile — Lightroom-style develop controls */
+@media (max-width: 860px) and (orientation: portrait) {
+
+  /* Editing panel */
+  .panel {
+    border-top: 1px solid var(--line-strong);
+    min-height: 0;
+  }
+
+  .panel-body {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+
+  /* Category toolbar */
+  .rail.tool-tabs {
+    margin: 6px 8px 4px;
+    gap: 4px;
+    overflow-x: auto;
+    flex: 0 0 auto;
+    scrollbar-width: none;
+  }
+
+  .rail.tool-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tool-tabs .rail-btn {
+    flex: 0 0 auto;
+    min-width: 58px;
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  /* Section headings */
+  #panelBody .sec > .sec-head {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  #panelBody .sec-body {
+    padding: 10px 16px 18px;
+  }
+
+  /* Lightroom-style slider layout */
+  #panelBody .ctl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 24px 34px;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    min-height: 62px;
+    padding: 4px 0 7px;
+  }
+
+  #panelBody .ctl-top {
+    display: contents;
+  }
+
+  #panelBody .ctl label {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--text-2);
+  }
+
+  #panelBody .ctl .val {
+    grid-column: 2;
+    grid-row: 1;
+    width: 54px;
+    height: 26px;
+    padding: 0 5px;
+    text-align: right;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    background: transparent;
+    border: 1px solid transparent;
+  }
+
+  #panelBody .ctl .range {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: 34px;
+    margin: 0;
+    touch-action: pan-x;
+  }
+
+  /* Larger slider track and thumb */
+  #panelBody .range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 4px;
+  }
+
+  #panelBody .range::-moz-range-track {
+    height: 3px;
+    border-radius: 4px;
+  }
+
+  #panelBody .range::-webkit-slider-thumb {
+    width: 17px;
+    height: 17px;
+    margin-top: -7px;
+    border-radius: 50%;
+    border: 2px solid var(--thumb-ring);
+    background: var(--thumb-fill);
+  }
+
+  #panelBody .range::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 2px solid var(--thumb-ring);
+    background: var(--thumb-fill);
+  }
+
+  #panelBody .ctl.tracked .range::-webkit-slider-thumb {
+    margin-top: -7px;
+  }
+
+  #panelBody .ctl.changed .val {
+    color: var(--accent);
+  }
+}
+
+/* PhotoLab mobile — bottom tool navigation */
+@media (max-width: 860px) and (orientation: portrait) {
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Editing controls occupy the space above the toolbar */
+  #panelBody {
+    order: 1;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* All seven tools stay visible at the bottom */
+  .rail.tool-tabs {
+    order: 2;
+    flex: 0 0 auto;
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    gap: 2px;
+    overflow: hidden;
+    border-radius: 0;
+    border-top: 1px solid var(--line-strong);
+    background: var(--panel);
+  }
+
+  .tool-tabs .rail-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 46px;
+    padding: 5px 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tool-tabs .rail-btn .i {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Compact Lightroom-style sliders */
+  #panelBody .sec-body {
+    padding: 7px 14px 12px;
+  }
+
+  #panelBody .ctl {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 19px 25px;
+    min-height: 45px;
+    padding: 1px 0 3px;
+    row-gap: 0;
+  }
+
+  #panelBody .ctl label {
+    font-size: 11.5px;
+  }
+
+  #panelBody .ctl .val {
+    height: 21px;
+    font-size: 11px;
+  }
+
+  #panelBody .ctl .range {
+    height: 25px;
+  }
+
+  #panelBody .range::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5.5px;
+  }
+
+  #panelBody .range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+  }
+
+  #panelBody .ctl.tracked .range::-webkit-slider-thumb {
+    margin-top: -5.5px;
+  }
+
+  #panelBody .sec > .sec-head {
+    height: 36px;
+    font-size: 11.5px;
+  }
+}
+
+
+/* Mobile full-screen photo preview */
+#btnPreview { display: none; }
+
+@media (max-width: 860px) {
+  #btnPreview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.preview-mode .workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+
+  body.preview-mode .panel,
+  body.preview-mode .navside,
+  body.preview-mode .filmstrip {
+    display: none !important;
+  }
+
+  body.preview-mode .topbar {
+    justify-content: flex-end;
+  }
+
+  body.preview-mode .topbar > .brand,
+  body.preview-mode .topbar > .modes,
+  body.preview-mode .topbar > .file-title,
+  body.preview-mode .topbar > .ask-btn {
+    display: none !important;
+  }
+
+  body.preview-mode .top-actions > :not(#btnPreview):not(#btnBefore) {
+    display: none !important;
+  }
+
+  body.preview-mode .viewer {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+}

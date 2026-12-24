@@ -22,9 +22,12 @@
         <svg viewBox="-4 -4 108 108" aria-hidden="true"><defs><linearGradient id="rlit-433" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--mark-1)"/><stop offset=".5" style="stop-color:var(--mark-2)"/><stop offset="1" style="stop-color:var(--mark-3)"/></linearGradient></defs><path fill="url(#rlit-433)" d="M0 0H64A31.5 31.5 0 0 1 69.07 62.59L99 100H78L34.8 46H64A14.5 14.5 0 0 0 64 17H17Z"/><path fill="url(#rlit-433)" d="M0 35.1V100H59Z"/></svg>
         <span id="brandName">Rembrandt</span>
       </div>
-      <nav class="modes" aria-label="View">
-        <button class="mode-btn" data-mode-btn="library" title="Library (G)">Library</button>
-        <button class="mode-btn on" data-mode-btn="edit" title="Edit (E)">Edit</button>
+      <nav class="modes" aria-label="Main navigation">
+        <button class="mode-btn" data-mode-btn="library" title="Photo library">Library</button>
+        <button class="mode-btn on" data-mode-btn="edit" title="Develop photos">Develop</button>
+        <button class="mode-btn" data-nav-action="color-match" title="Match colors from a reference photo">Color Match</button>
+        <button class="mode-btn" data-nav-action="presets" title="Browse and apply presets">Presets</button>
+        <button class="mode-btn" data-nav-action="batch" title="Select and edit multiple photos">Batch</button>
       </nav>
       <div class="file-title" id="fileTitle"></div>
       <button class="ask-btn" id="btnAsk" type="button" data-icon="sparkle" title="Say what you want, or find any control"><span>Edit with words</span><kbd id="askKey">⌘K</kbd></button>
@@ -33,6 +36,7 @@
         <button class="icon-btn" id="btnUndo" data-icon="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo"></button>
         <button class="icon-btn" id="btnRedo" data-icon="redo" title="Redo (Ctrl/⌘ ⇧ Z)" aria-label="Redo"></button>
         <button class="icon-btn" id="btnBefore" data-icon="compare" title="Before / after (\)" aria-label="Before and after"></button>
+        <button class="btn sm ghost" id="btnPreview" type="button" title="Preview foto layar penuh">Preview</button>
         <button class="btn sm ghost support-btn" id="btnSupport" type="button" data-icon="heart" title="Rembrandt is free. Help keep it going."><span>Support</span></button>
         <button class="avatar-btn" id="btnAccount" title="Settings" aria-label="Settings"><span class="avatar" id="avatar"></span></button>
         <button class="btn primary sm" id="btnExport" data-icon="export" title="Export (Ctrl/⌘ E)"><span>Export</span></button>

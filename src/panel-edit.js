@@ -356,7 +356,7 @@ function interpolateMatchParams(base, matched, amount) {
     }
   });
 
-  const refMatchBox=el('div',{class:'ref-match'},
+  const refMatchBox=el('div',{class:'ref-match',id:'referenceColorMatch'},
   el('div',{class:'subhead'},'Reference Color Match'),
   el('div',{class:'row-btns ref-match-choose'},chooseRef),
   refName,
