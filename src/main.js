@@ -1,4 +1,5 @@
 // App controller: image library, view (zoom/pan), tools, history, keyboard, persistence.
+import { unionOf } from './people.js';
 import { Engine } from '../engine/src/engine.js';
 import { BRAND } from './brand.js';
 import { planName, isPaid } from './pricing.js';
@@ -70,7 +71,7 @@ import { el, svgEl, clamp, clone, debounce, setPath, srgbToLinear, uid, warmDown
 import { icon } from './icons.js';
 import { sliderHooks, closeMenu, popMenu, button } from './ui.js';
 import { displayToScene, solveWhiteBalance, RAW_EV } from '../engine/src/color.js';
-import { toneBase, whiteBalanceBase, noiseBase, maskedExposure, adapt } from './adapt.js';
+import { toneBase, whiteBalanceBase, colorBase, noiseBase, maskedExposure, adapt } from './adapt.js';
 import { writeDNG } from './merge.js';
 import { expandFrame, EXPANDS } from './expand.js';
 import { readExif } from './exif.js';
@@ -255,6 +256,21 @@ const app = {
   copySettings(choose = false) {
     const e = this.images[this.cur];
     if (e && this.params) copyEditsFrom(e.id, choose);
+  },
+  async copyEditCode() {
+    if (!this.params) {
+      this.toast('Open a photo first');
+      return;
+    }
+    const code = `// PhotoLab full edit snapshot
+export const edit = ${JSON.stringify(this.params, null, 2)};
+`;
+    try {
+      await navigator.clipboard.writeText(code);
+      this.toast('Edit code copied to clipboard');
+    } catch {
+      this.toast('Could not access clipboard');
+    }
   },
   // Another photo's whole edit and shape, for "paste the edits from …" (command.js).
   editOfPhoto(e) { return { params: editOf(e), aspect: photoAspect(e) }; },
@@ -503,6 +519,14 @@ const app = {
     if (!s) return;
     const p = this.params;
     Object.assign(p, toneBase(s));
+    // Auto neutral white balance: remove yellow/blue and green/magenta casts.
+    const wb = whiteBalanceBase(s);
+    if (wb.confidence > 0) {
+      p.temp = Math.round(clamp(wb.temp * 2.7, -80, 80));
+      p.tint = Math.round(clamp(wb.tint * 2.7, -55, 55));
+    }
+    // Analyze HSL and tonal-zone colour corrections from the original preview.
+    Object.assign(p, colorBase(s));
     p.vibrance = Math.max(p.vibrance, 12);
     if (commit) this.commit();
     this.refreshPanel();
@@ -510,42 +534,140 @@ const app = {
     if (toast) this.toast('Auto settings applied');
   },
 
-  async autoSubjectTone() {
-    const e = this.images[this.cur], s = e?.sample;
-    if (!s || !this.img) return;
-    if (!aiOn()) { this.toast('Enable on-device AI for Auto+ Subject'); return; }
-    this.autoTone({ commit: false, toast: false });
-    let subjectMap;
-    try { subjectMap = await ai.analyze(e, 'subject'); }
-    catch (err) {
-      this.commit();
-      this.toast(`Auto+ global fallback: ${err.message}`);
-      return;
-    }
-    const subjectExposure = maskedExposure(s, subjectMap);
-    // Replace only masks made by this command; hand-created masks remain untouched.
-    this.params.masks = (this.params.masks || []).filter((m) => !m.autoTone);
+ 
+async autoSubjectTone() {
+  const e = this.images[this.cur], s = e?.sample;
+  if (!s || !this.img) return;
+  if (!aiOn()) {
+    this.toast('Enable on-device AI for Auto+ Subject');
+    return;
+  }
+
+  this.toast('Analyzing people and background…', { ms: 2500 });
+
+  //this.autoTone({ commit: false, toast: false });
+  // Auto+ uses regional corrections; skip global Auto Tone.
+
+  let people, subjectMap;
+  try {
+    people = await ai.analyze(e, 'people');
+    subjectMap = await ai.analyze(e, 'subject');
+
+    console.log('PEOPLE MASK DEBUG', {
+    faces: people.faces,
+    person: people.maps.person.filter(v => v > 128).length,
+    skin: people.maps.faceSkin.filter(v => v > 128).length,
+    bodySkin: people.maps.bodySkin.filter(v => v > 128).length,
+    clothes: people.maps.clothes.filter(v => v > 128).length,
+});
+  } catch (err) {
+    this.commit();
+    this.toast(`Auto+ global fallback: ${err.message}`);
+    return;
+  }
+
+  const baseExposure = 0;
+  const skinMap = people?.maps?.faceSkin;
+  const bodyMap = people?.maps?.bodySkin;
+  const clothesMap = people?.maps?.clothes;
+  const personMap = people?.maps?.person;
+
+  const skinMask = skinMap && bodyMap
+    ? Uint8Array.from(skinMap, (v, i) => Math.max(v, bodyMap[i] || 0))
+    : skinMap || bodyMap;
+
+  const skinExposure = skinMask
+    ? maskedExposure(s, { w: people.w, h: people.h, u8: skinMask }, {
+      baseExposure, target: 58, low: 48, high: 68,
+    })
+    : 0;
+
+  const clothesExposure = clothesMap
+    ? maskedExposure(s, { w: people.w, h: people.h, u8: clothesMap }, {
+      baseExposure, target: 55, low: 40, high: 70,
+    })
+    : 0;
+
+  const personExposure = personMap
+    ? maskedExposure(s, { w: people.w, h: people.h, u8: personMap }, {
+      baseExposure, target: 60, low: 45, high: 72,
+    })
+    : maskedExposure(s, subjectMap, {
+      baseExposure, target: 60, low: 45, high: 72,
+    });
+
+  const backgroundExposure = personMap
+    ? maskedExposure(s, { w: people.w, h: people.h, u8: personMap }, {
+      invert: true, baseExposure, target: 70, low: 55, high: 85,
+    })
+    : 0;
+  
+  console.log('Auto+ DEBUG', {
+  faces: people?.faces,
+  skin: skinExposure,
+  clothes: clothesExposure,
+  person: personExposure,
+  background: backgroundExposure,
+});
+
+  this.params.masks = (this.params.masks || []).filter((m) => !m.autoTone);
+
+  const addPeopleMask = (parts, name, exposure) => {
+    if (!people || !parts.length) return;
+    const m = newMask('person', this.img.aspect, this.params.masks.length + 1);
+    m.name = name;
+    m.autoTone = true;
+    m.comps[0].parts = parts;
+    m.adj = {
+      ...maskAdjDefaults(),
+      exposure: Math.round(exposure * 100) / 100,
+      highlights: exposure < -0.08 ? -8 : 0,
+      shadows: exposure > 0.08 ? 8 : 0,
+    };
+    this.params.masks.push(m);
+  };
+
+  if (skinMap) {
+    addPeopleMask(['faceSkin', 'bodySkin'], 'Auto · Skin', skinExposure);
+  }
+
+  if (clothesMap) {
+    addPeopleMask(['clothes'], 'Auto · Clothes', clothesExposure);
+  }
+
+  if (personMap) {
+    addPeopleMask(['person'], 'Auto · Person', personExposure);
+  } else if (!people || (!skinMap && !clothesMap)) {
     const subject = newMask('subject', this.img.aspect, this.params.masks.length + 1);
     subject.name = 'Auto · Subject';
     subject.autoTone = true;
-    subject.adj = { ...maskAdjDefaults(), exposure: subjectExposure, shadows: subjectExposure > 0 ? 10 : -4, highlights: subjectExposure < 0 ? -10 : -2 };
-    const background = newMask('background', this.img.aspect, this.params.masks.length + 2);
-    background.name = 'Auto · Background';
-    background.autoTone = true;
-    background.adj = {
+    subject.adj = {
       ...maskAdjDefaults(),
-      exposure: subjectExposure > 0 ? -Math.min(0.22, subjectExposure * 0.42) : 0,
-      highlights: -14,
-      whites: -8,
-      saturation: -3,
-      dehaze: 2,
+      exposure: personExposure,
+      highlights: personExposure < -0.08 ? -10 : 0,
+      shadows: personExposure > 0.08 ? 10 : 0,
     };
-    this.params.masks.push(subject, background);
-    this.commit();
-    this.refreshPanel();
-    this.requestRender();
-    this.toast(`Auto+ Subject applied${subjectExposure ? ` · subject ${subjectExposure > 0 ? '+' : ''}${subjectExposure} EV` : ''}`);
-  },
+    this.params.masks.push(subject);
+  }
+
+  const background = newMask('person', this.img.aspect, this.params.masks.length + 1);
+  background.comps[0].parts = ['person'];
+  background.comps[0].invert = true;
+  background.name = 'Auto · Background';
+  background.autoTone = true;
+  background.adj = {
+    ...maskAdjDefaults(),
+    exposure: backgroundExposure,
+    highlights: backgroundExposure < -0.08 ? -8 : 0,
+    shadows: backgroundExposure > 0.08 ? 6 : 0,
+  };
+  this.params.masks.push(background);
+
+  this.commit();
+  this.refreshPanel();
+  this.requestRender();
+  this.toast('Auto+ People applied');
+},
 
   async autoWhiteBalance() {
     const s = this.images[this.cur]?.sample;
@@ -899,7 +1021,10 @@ const maskOverlay = new MaskOverlay(app);
 const retouchOverlay = new RetouchOverlay(app);
 const warpOverlay = new WarpOverlay(app);
 app.renderNow = tracked('frame', app.renderNow);
-sliderHooks.start = () => { app.state.sliding = true; perf.dragStart(); lensQuality.draft = !!(app.params && (refocusActive(app.params) || lensActive(app.params))); };
+sliderHooks.start = (label) => {
+  // Jangan biarkan preview preset menutupi perubahan dari panel Edit.
+  if (label !== 'Intensity' && app.preview) app.previewSettings(null);
+  app.state.sliding = true; perf.dragStart(); lensQuality.draft = !!(app.params && (refocusActive(app.params) || lensActive(app.params))); };
 sliderHooks.end = () => { app.state.sliding = false; perf.dragEnd(); lastSlide = performance.now(); lensQuality.draft = false; app.requestRender(); };
 
 // ================================================================== library (catalog-backed)

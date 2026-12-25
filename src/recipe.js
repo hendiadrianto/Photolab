@@ -33,7 +33,7 @@ const NAMES = {
 };
 const AI_NAMES = {
   refocus: 'AI Refocus', blur: 'Lens blur', enhance: 'Enhance', relight: 'Relight', sky: 'Sky', atmos: 'Atmosphere',
-  rays: 'Light rays', skin: 'Skin smoothing', motion: 'Motion blur',
+  rays: 'Light rays', skin: 'Skin smoothing', linearMotion: 'Linear motion', circularMotion: 'Circular motion',
 };
 const sign = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(+v.toFixed(d));
 const isIdent = (pts) => pts.length === 2 && pts[0][0] === 0 && pts[0][1] === 0 && pts[1][0] === 1 && pts[1][1] === 1;

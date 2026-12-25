@@ -72,6 +72,7 @@ export function buildEditPanel(app) {
     el('span', { class: 'grow' }),
     iconButton('more', 'More', (e) => popMenu(e.currentTarget, [
       { label: 'Copy edits', icon: 'copy', onClick: () => app.copySettings() },
+    { label: 'Copy Edit Code', icon: 'code', onClick: () => app.copyEditCode() },
       { label: 'Choose what to copy…', icon: 'copy', onClick: () => app.copySettings(true) },
       { label: 'Paste edits', icon: 'paste', onClick: () => app.pasteSettings() },
       { sep: true },

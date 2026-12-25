@@ -12,7 +12,7 @@ import { describe } from './recipe.js';
 const STEP_NAMES = {
   optics: 'Lens corrections', retouch: 'Spot removal', light: 'Light', color: 'Colour', effects: 'Effects', curve: 'Tone curve',
   mixer: 'Colour mixer', grading: 'Colour grading', detail: 'Detail', refocus: 'AI Refocus', lens: 'Lens blur', background: 'Background',
-  enhance: 'Enhance', relight: 'Relight', sky: 'Sky', atmos: 'Atmosphere', rays: 'Light rays', skin: 'Skin', motion: 'Motion', masks: 'Masks',
+  enhance: 'Enhance', relight: 'Relight', sky: 'Sky', atmos: 'Atmosphere', rays: 'Light rays', skin: 'Skin', linearMotion: 'Linear motion', circularMotion: 'Circular motion', masks: 'Masks',
 };
 const ORDER = ['optics', 'retouch', 'light', 'color', 'effects', 'curve', 'mixer', 'grading', 'detail', 'refocus', 'enhance', 'relight', 'sky', 'atmos', 'rays', 'skin', 'motion', 'lens', 'background', 'masks'];
 

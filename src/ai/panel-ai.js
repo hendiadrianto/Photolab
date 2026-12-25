@@ -120,14 +120,26 @@ export function buildAIPanel(app) {
     S(() => A().skin.amount, (v) => { A().skin.amount = v; }, 'Smooth skin', 0, 100, 0),
     el('p', { class: 'hint' }, 'On people only. Pores and edges stay.'));
 
-  // ---- motion
-  const motion = sec('Motion', 'motion', 'motion', 'linear');
-  const motionProtect = toggle('Keep subject sharp', () => A().motion.protect !== false, (v) => { A().motion.protect = v; ensure(); });
-  reg.push(motionProtect);
-  motion.body.append(
-    S(() => A().motion.amount, (v) => { A().motion.amount = v; }, 'Amount', 0, 100, 0),
-    S(() => A().motion.angle, (v) => { A().motion.angle = v; }, 'Direction', -90, 90, 0, { format: (v) => `${Math.round(v)}°` }),
-    motionProtect.el);
+  // ---- linear motion
+  const linearMotion = sec('Linear Motion', 'linearMotion', 'linearMotion', 'move-horizontal');
+  linearMotion.body.append(
+    S(() => A().linearMotion.amount, (v) => { A().linearMotion.amount = v; }, 'Amount', 0, 100, 0),
+    S(() => A().linearMotion.length ?? 35, (v) => { A().linearMotion.length = v; }, 'Length', 0, 100, 35),
+    S(() => A().linearMotion.angle ?? 0, (v) => { A().linearMotion.angle = v; }, 'Direction', -180, 180, 0,
+      { format: (v) => `${Math.round(v)}°` }),
+    el('p', { class: 'hint' }, 'Subject mask protects detected people and objects from motion blur.')
+  );
+
+  // ---- circular motion
+  const circularMotion = sec('Circular Motion', 'circularMotion', 'circularMotion', 'refresh-cw');
+  circularMotion.body.append(
+    S(() => A().circularMotion.amount, (v) => { A().circularMotion.amount = v; }, 'Amount', 0, 100, 0),
+    S(() => A().circularMotion.length ?? 35, (v) => { A().circularMotion.length = v; }, 'Length', 0, 100, 35),
+    S(() => A().circularMotion.x ?? 50, (v) => { A().circularMotion.x = v; }, 'Center X', 0, 100, 50),
+    S(() => A().circularMotion.y ?? 50, (v) => { A().circularMotion.y = v; }, 'Center Y', 0, 100, 50),
+    S(() => A().circularMotion.radius ?? 50, (v) => { A().circularMotion.radius = v; }, 'Radius', 5, 100, 50),
+    el('p', { class: 'hint' }, 'Organic feathered edge lets nearby objects blend naturally into the motion.')
+  );
 
   // ---- refocus
   const refocus = section('Refocus', { id: 'ai-refocus', badge: { icon: 'focus' }, enabled: on('refocus'), onReset: resetGroup('refocus') });
@@ -201,12 +213,13 @@ export function buildAIPanel(app) {
   bg.body.append(mode.el, blurRow, colorRow, picRow);
 
   const sr = buildSRSection(app), dn = buildDenoiseSection(app);
-  reg.push(enhance, relight, sky, atmos, rays, skin, lens, motion, bg, refocus, sr, dn);
+  reg.push(enhance, relight, sky, atmos, rays, skin, linearMotion, circularMotion, lens, bg, refocus, sr, dn);
   const group = (name) => el('div', { class: 'ai-group' }, name);
   const root = el('div', { class: 'panel-view ai-panel' }, status, enhance.el,
     group('Light'), light.el, relight.el, sky.el, atmos.el, rays.el,
     group('People'), skin.el,
-    group('Lens'), lens.el, motion.el, bg.el,
+    group('Motion'), linearMotion.el, circularMotion.el,
+    group('Lens'), lens.el, bg.el,
     group('Detail'), dn.el, sr.el, refocus.el);
   function refresh() { reg.forEach((c) => c.refresh()); }
   return { el: root, refresh };

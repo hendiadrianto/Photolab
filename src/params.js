@@ -62,7 +62,8 @@ export function defaultParams(aspect = 1.5) {
       atmos: { amount: 0, warmth: 0, lift: 30, depth: 50 },
       rays: { amount: 0, x: 0.72, y: 0.18, length: 50, warmth: 40 },
       skin: { amount: 0 },
-      motion: { amount: 0, angle: 0, protect: true },
+      linearMotion: { amount: 0, length: 35, angle: 0 },
+      circularMotion: { amount: 0, length: 35, x: 50, y: 50, radius: 50 },
       bg: { mode: 'none', color: '#e9e6e1', image: null, blur: 0 },
     },
     off: {},  // adjustment groups switched off (see GROUPS)
@@ -88,7 +89,7 @@ export const GROUPS = {
   refocus: ['ai.refocus'],
   lens: ['ai.blur'],
   background: ['ai.bg'],
-  enhance: ['ai.enhance'], relight: ['ai.relight'], light: ['ai.light'], sky: ['ai.sky'], atmos: ['ai.atmos'], rays: ['ai.rays'], skin: ['ai.skin'], motion: ['ai.motion'],
+  enhance: ['ai.enhance'], relight: ['ai.relight'], studioLight: ['ai.light'], sky: ['ai.sky'], atmos: ['ai.atmos'], rays: ['ai.rays'], skin: ['ai.skin'], linearMotion: ['ai.linearMotion'], circularMotion: ['ai.circularMotion'],
   masks: ['masks'],
 };
 
@@ -185,6 +186,48 @@ export function withSettings(p, settings, aspect) {
 
 const C = (pts) => pts;
 
+
+// Additional photography presets inspired by the 36-preset collection.
+const EXTRA_PRESETS = [
+  {group:'Landscape',name:'Beautiful Sunrise',settings:{exposure:.15,contrast:12,highlights:-35,shadows:22,temp:12,vibrance:24,saturation:5,clarity:12,dehaze:8}},
+  {group:'Landscape',name:'Cinematic HDR',settings:{contrast:28,highlights:-45,shadows:35,whites:12,blacks:-18,clarity:24,dehaze:16,vibrance:18}},
+  {group:'Landscape',name:'Black and White HDR',settings:{bw:true,contrast:35,highlights:-35,shadows:28,whites:18,blacks:-24,clarity:25,dehaze:12}},
+  {group:'Landscape',name:'The Summit',settings:{contrast:18,highlights:-30,shadows:22,whites:12,blacks:-12,texture:24,clarity:25,dehaze:20,vibrance:12}},
+  {group:'Landscape',name:'Rising Star',settings:{exposure:.1,contrast:25,highlights:-25,shadows:12,blacks:-20,vibrance:22,clarity:18,dehaze:14}},
+  {group:'Landscape',name:'Green Hills',settings:{contrast:10,highlights:-25,shadows:20,vibrance:25,hsl:{hue:[0,-5,-8,0,0,0,0,0],sat:[0,8,22,12,0,0,0,0],lum:[0,5,8,0,0,0,0,0]}}},
+  {group:'Street',name:'Street View',settings:{exposure:.15,contrast:12,highlights:-32,shadows:15,temp:4,clarity:15,vibrance:12}},
+  {group:'Street',name:'Busy City',settings:{exposure:.2,contrast:18,highlights:-35,shadows:24,whites:12,clarity:18,dehaze:8,vibrance:18}},
+  {group:'Street',name:'Street Blue',settings:{contrast:24,highlights:-25,shadows:-8,temp:-12,tint:4,saturation:-8,clarity:22,dehaze:12,grading:{shadows:{h:210,s:24,l:0},highlights:{h:195,s:12,l:0}}}},
+  {group:'Street',name:'Eric Kim Street',settings:{contrast:32,highlights:-25,shadows:-15,blacks:-22,texture:18,clarity:24,saturation:-8}},
+  {group:'Portrait',name:'Portrait',settings:{exposure:.1,contrast:8,highlights:-25,shadows:15,texture:-8,clarity:-5,vibrance:10,temp:3}},
+  {group:'Portrait',name:'Shutter Pulse Cinematic',settings:{contrast:18,highlights:-30,shadows:15,blacks:-12,saturation:-12,clarity:8,grain:{amount:12,size:24},grading:{shadows:{h:205,s:18,l:0},highlights:{h:35,s:18,l:0}}}},
+  {group:'Portrait',name:'Mobile Portrait',settings:{exposure:.15,contrast:5,highlights:-20,shadows:20,texture:-12,clarity:-8,vibrance:12,saturation:-4}},
+  {group:'Portrait',name:'Creamy Portrait',settings:{exposure:.15,contrast:-8,highlights:-25,shadows:20,whites:12,blacks:5,temp:5,texture:-18,clarity:-12,vibrance:8}},
+  {group:'Portrait',name:'Shadowze',settings:{bw:true,contrast:18,highlights:-20,shadows:-8,blacks:-18,clarity:12,grain:{amount:12}}},
+  {group:'Portrait',name:'Contrast Noir',settings:{bw:true,contrast:42,highlights:-28,shadows:-18,whites:15,blacks:-32,clarity:24,texture:15}},
+  {group:'Newborn',name:'Tiny Smile',settings:{exposure:.2,contrast:-8,highlights:-25,shadows:24,whites:12,blacks:5,temp:5,texture:-18,clarity:-12,saturation:-8}},
+  {group:'Newborn',name:'WeEdit Newborn',settings:{exposure:.15,contrast:-10,highlights:-25,shadows:25,whites:15,temp:6,texture:-22,clarity:-14,vibrance:5}},
+  {group:'Newborn',name:'Whispys',settings:{exposure:.25,contrast:-12,highlights:-28,shadows:30,whites:18,temp:8,tint:2,texture:-18,clarity:-12,vibrance:8}},
+  {group:'Wedding',name:'Mini Enlighten',settings:{exposure:.2,contrast:-5,highlights:-28,shadows:25,whites:15,blacks:5,temp:5,vibrance:10,clarity:-6}},
+  {group:'Wedding',name:'Take A Vow',settings:{exposure:.15,contrast:5,highlights:-25,shadows:20,whites:12,temp:8,tint:3,texture:-10,vibrance:8}},
+  {group:'Wedding',name:'Greater Than Gatsby Wedding',settings:{exposure:.1,contrast:10,highlights:-25,shadows:18,whites:10,blacks:-5,temp:4,vibrance:12,texture:-8,clarity:-5,grading:{highlights:{h:42,s:12,l:0},shadows:{h:25,s:8,l:0}}}},
+  {group:'Food',name:"Dani's Cookings",settings:{contrast:12,highlights:-20,shadows:15,whites:10,temp:5,vibrance:18,saturation:5,texture:12,clarity:8}},
+  {group:'Food',name:'Food',settings:{exposure:.15,contrast:12,highlights:-25,shadows:15,whites:12,vibrance:25,saturation:8,texture:15,clarity:10}},
+  {group:'Night',name:'City at Night',settings:{exposure:.15,contrast:20,highlights:-35,shadows:22,blacks:-15,temp:-5,vibrance:18,clarity:15,dehaze:12,nr:{luma:20,chroma:25}}},
+  {group:'Night',name:'Milky Way',settings:{exposure:.35,contrast:28,highlights:15,shadows:-35,whites:25,blacks:-30,temp:-12,vibrance:20,dehaze:25,clarity:20,nr:{luma:25,chroma:30}}},
+  {group:'Travel',name:'Travel by Nomanbefore',settings:{exposure:.15,contrast:8,highlights:-25,shadows:25,vibrance:18,temp:5,clarity:8}},
+  {group:'Travel',name:'Travel Presets',settings:{contrast:16,highlights:-25,shadows:20,whites:8,blacks:-10,vibrance:20,clarity:12,dehaze:8}},
+  {group:'Travel',name:'Bali Mood',settings:{contrast:18,highlights:-25,shadows:-8,blacks:-12,temp:10,saturation:-12,vibrance:12,grain:{amount:16,size:25},grading:{shadows:{h:25,s:12,l:0},highlights:{h:38,s:15,l:0}}}},
+  {group:'Creative',name:'35mm',settings:{contrast:-8,highlights:-25,shadows:15,blacks:12,saturation:-8,texture:8,grain:{amount:22,size:28,roughness:55},curve:{master:C([[0,.08],[.25,.24],[.75,.78],[1,.94]])}}},
+  {group:'Creative',name:'Seeped in Sepia',settings:{bw:true,contrast:8,highlights:-20,shadows:12,grading:{shadows:{h:32,s:22,l:0},midtones:{h:35,s:25,l:0},highlights:{h:42,s:18,l:0}}}},
+  {group:'Creative',name:'Holga',settings:{contrast:28,highlights:-20,shadows:-15,blacks:-25,saturation:-18,clarity:12,grain:{amount:35,size:35},vignette:{amount:-35}}},
+  {group:'Creative',name:'Historian',settings:{bw:true,contrast:18,highlights:-18,shadows:12,blacks:-12,grain:{amount:28,size:30},curve:{master:C([[0,.08],[.5,.48],[1,.94]])}}},
+  {group:'Creative',name:'Desert Sun',settings:{exposure:.1,contrast:15,highlights:-25,shadows:12,temp:18,vibrance:22,saturation:8,grading:{highlights:{h:42,s:24,l:0},shadows:{h:28,s:12,l:0}}}},
+  {group:'Creative',name:'Kodachrome',settings:{contrast:22,highlights:-20,shadows:8,blacks:-15,temp:8,vibrance:24,saturation:8,texture:10,clarity:8,grain:{amount:10,size:20}}},
+  {group:'Creative',name:'Kodak Portra',settings:{contrast:-8,highlights:-28,shadows:20,whites:8,blacks:8,temp:6,tint:4,vibrance:8,saturation:-8,texture:-8,clarity:-8,grain:{amount:12,size:22},grading:{shadows:{h:28,s:8,l:0},highlights:{h:38,s:10,l:0}}}},
+];
+
+
 export const PRESETS = [
   { group: 'Color', name: 'Natural', settings: { contrast: 8, highlights: -12, shadows: 12, vibrance: 14, clarity: 6 } },
   { group: 'Color', name: 'Vivid', settings: { contrast: 18, vibrance: 34, saturation: 6, clarity: 12, dehaze: 6, highlights: -10 } },
@@ -195,7 +238,45 @@ export const PRESETS = [
   { group: 'Mood', name: 'Golden Hour', settings: { temp: 22, tint: 4, vibrance: 12, highlights: -15, grading: { highlights: { h: 40, s: 24, l: 0 }, shadows: { h: 15, s: 10, l: 0 } }, vignette: { amount: -12 } } },
   { group: 'Mood', name: 'Cool Morning', settings: { temp: -16, tint: -2, highlights: -18, shadows: 10, grading: { shadows: { h: 205, s: 18, l: 0 }, highlights: { h: 50, s: 6, l: 0 } } } },
   { group: 'Mood', name: 'Moody', settings: { exposure: -0.25, contrast: 22, highlights: -32, shadows: -8, saturation: -16, clarity: 14, vignette: { amount: -28 }, grading: { shadows: { h: 200, s: 18, l: -6 }, highlights: { h: 38, s: 8, l: 0 } } } },
-  { group: 'Mood', name: 'Teal & Orange', settings: { contrast: 12, vibrance: 10, grading: { shadows: { h: 190, s: 32, l: 0 }, highlights: { h: 32, s: 26, l: 0 }, balance: 10 }, hsl: { hue: [0, -8, 0, 30, 0, -10, 0, 0], sat: [0, 10, -10, -30, 10, 10, 0, 0] } } },
+  { group: 'Mood', name: 'Teal & Orange', settings: {
+  contrast: 34, vibrance: 38, saturation: 14, dehaze: 12,
+  grading: {
+    shadows: { h: 202, s: 48, l: -5 },
+    highlights: { h: 32, s: 52, l: 5 },
+    balance: 18
+  },
+  hsl: {
+    hue: [0, -12, -8, 38, 4, -24, -12, 0],
+    sat: [-10, 12, 18, 48, 18, 24, 12, 8],
+    lum: [0, -4, -6, 10, 8, -8, -5, 0]
+  }
+} },
+  { group: 'Mood', name: 'Cinematic', settings: {
+  contrast: 38, vibrance: 26, saturation: 8, dehaze: 14,
+  grading: {
+    shadows: { h: 205, s: 32, l: -6 },
+    highlights: { h: 34, s: 38, l: 5 },
+    balance: 14
+  },
+  hsl: {
+    hue: [0, -8, -5, 18, 2, -14, -8, 0],
+    sat: [-8, 4, 8, 24, 10, 12, 4, 0],
+    lum: [-6, -4, -5, 8, 6, -5, -4, 0]
+  }
+} },
+{ group: 'Creative', name: 'Cyberpunk', settings: {
+  contrast: 48, vibrance: 52, saturation: 28, dehaze: 20,
+  grading: {
+    shadows: { h: 190, s: 68, l: -10 },
+    highlights: { h: 315, s: 65, l: 6 },
+    balance: -10
+  },
+  hsl: {
+    hue: [0, -20, -28, 20, -14, 30, 14, 0],
+    sat: [8, 22, 38, 32, 16, 52, 44, 22],
+    lum: [-10, -10, -14, 8, 4, -12, -10, 0]
+  }
+} },
   { group: 'Mood', name: 'Quiet Luxury', settings: { contrast: 10, highlights: -24, shadows: 8, whites: -8, blacks: 4, temp: 4, vibrance: 4, saturation: -14, texture: 10, clarity: 6, dehaze: 2, hsl: { sat: [0, -6, -10, -18, -10, -12, 0, 0], lum: [0, 4, 0, -2, 0, -4, 0, 0] }, vignette: { amount: -10 } } },
   { group: 'Mood', name: 'Night Cinema', settings: { exposure: -0.1, contrast: 18, highlights: -28, shadows: -10, whites: -12, blacks: -10, temp: -4, tint: 3, vibrance: 6, saturation: -10, clarity: 10, dehaze: 5, vignette: { amount: -18 }, grain: { amount: 10, size: 24 }, grading: { shadows: { h: 205, s: 16, l: -4 }, highlights: { h: 38, s: 12, l: 0 } } } },
   { group: 'Film', name: 'Soft Matte', settings: { contrast: -12, highlights: -10, saturation: -10, curve: { master: C([[0, 0.07], [0.28, 0.26], [0.75, 0.78], [1, 0.95]]) }, grain: { amount: 12 } } },
@@ -206,6 +287,51 @@ export const PRESETS = [
   { group: 'B&W', name: 'B&W Classic', settings: { bw: true, contrast: 14, clarity: 8 } },
   { group: 'B&W', name: 'B&W High Contrast', settings: { bw: true, contrast: 46, clarity: 26, blacks: -22, whites: 18, hsl: { lum: [0, 0, 0, 0, 0, -45, 0, 0] }, grain: { amount: 14 } } },
   { group: 'B&W', name: 'B&W Soft', settings: { bw: true, contrast: -12, highlights: -22, shadows: 22, curve: { master: C([[0, 0.05], [1, 0.97]]) }, grain: { amount: 10 } } },
+
+  // Wedding & Graduation — based on the user's actual edit
+  {
+    group: 'Wedding & Wisuda',
+    name: 'Wedding Skin Cool Editorial',
+    settings: {
+      exposure: 0.82, contrast: 17, highlights: 23, shadows: -1,
+      whites: -18, blacks: 49, temp: -25, tint: 0,
+      vibrance: 60, saturation: -37, texture: -28, clarity: -29,
+      dehaze: 18, haze: 0, bw: false,
+      hdr: { amount: 0, balance: 0, detail: 0 },
+      vignette: { amount: -5, midpoint: 50, roundness: 0, feather: 50 },
+      grain: { amount: 0, size: 25, roughness: 50 },
+      curve: {
+        master: [[0, 0.015], [0.2581452400453629, 0.24805007442351312], [0.49215895129788306, 0.5024293468844506], [0.7305046819871471, 0.7539188015845514], [1, 0.985]],
+        r: [[0, 0], [0.21677964733492944, 0.19319768105783774], [0.4793135120022681, 0.48255403580204137], [0.7423282746345766, 0.776151841686618], [1, 1]],
+        g: [[0, 0], [0.23879857217111894, 0.22049343970514113], [0.45607240738407256, 0.4705640731319305], [0.7380218505859375, 0.7266447005733367], [1, 1]],
+        b: [[0, 0], [0.2537078857421875, 0.21630662487399188], [0.4519609020602319, 0.4467323057113155], [0.7320723995085685, 0.7271273213048135], [1, 1]]
+      },
+      hsl: {
+        hue: [2, -45, -46, -47, -5, 4, 2, 5],
+        sat: [-32, -33, -27, -37, -16, -19, -28, 8],
+        lum: [5, -60, -100, -35, 4, 5, 3, 5]
+      },
+      pointColor: [],
+      grading: {
+        shadows: { h: 52, s: 25, l: 1 },
+        midtones: { h: 37, s: 10, l: 0 },
+        highlights: { h: 66, s: 0, l: 3 },
+        global: { h: 0, s: 0, l: 0 },
+        blending: 67, balance: 14
+      },
+      sharpen: { amount: 51, radius: 1.6, masking: 89 },
+      nr: { luma: 10, chroma: 15, speckle: 5 },
+      optics: {
+        profile: 'auto', distortion: 100, vignetting: 100, ca: true,
+        manualDistortion: 0, manualVignette: 0, manualMidpoint: 50,
+        vertical: 0, horizontal: 0
+      },
+      profile: 'color',
+      cameraLook: false,
+      look: { lut: null, amount: 100 }
+    }
+  },
+  ...EXTRA_PRESETS,
 ];
 
 export function aspectRatioOf(g, imgAspect) {

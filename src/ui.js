@@ -35,7 +35,7 @@ export function slider({ label, min, max, step = 1, def = 0, get, set, commit, f
   range.addEventListener('input', () => apply(+range.value, false));
   range.addEventListener('change', () => commit?.());
   range.addEventListener('pointerdown', () => {
-    sliderHooks.start();
+    sliderHooks.start(label);
     window.addEventListener('pointerup', () => sliderHooks.end(), { once: true });
   });
   const reset = () => apply(def, true);

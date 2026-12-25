@@ -8,9 +8,14 @@ import { defaultParams, GROUPS } from './params.js';
 import { fitCrop } from './geometry.js';
 
 export const PARTS = [
-  ['light', 'Light'], ['color', 'Color'], ['effects', 'Effects'], ['curve', 'Curve'],
-  ['mixer', 'Color Mixer'], ['grading', 'Color Grading'], ['detail', 'Detail'],
-  ['refocus', 'AI Refocus'], ['lens', 'AI Lens Blur'], ['background', 'AI Background'],
+  ['light', 'Light'], ['color', 'Color'], ['effects', 'Effects'], ['hdr', 'HDR'],
+  ['curve', 'Curve'], ['mixer', 'Color Mixer'], ['grading', 'Color Grading'],
+  ['look', 'Look / LUT'], ['detail', 'Detail'], ['optics', 'Lens Corrections'],
+  ['retouch', 'Heal & Clone'], ['warp', 'Reshape'],
+  ['refocus', 'AI Refocus'], ['lens', 'AI Lens Blur'], ['enhance', 'AI Enhance'],
+  ['relight', 'AI Relight'], ['studioLight', 'AI Studio Light'],
+  ['sky', 'AI Sky'], ['atmos', 'AI Atmosphere'], ['rays', 'AI Light Rays'],
+  ['skin', 'AI Skin'], ['motion', 'AI Motion'], ['background', 'AI Background'],
   ['crop', 'Crop & rotation'], ['masks', 'Masks'],
 ];
 const DEFAULT_OFF = new Set(['crop', 'masks', 'background']);

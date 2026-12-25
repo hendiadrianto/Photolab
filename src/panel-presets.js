@@ -38,65 +38,153 @@ const PRESET_BADGE = {
 export function buildPresetsPanel(app) {
   const root = el('div', { class: 'panel-view' });
   let cards = [];
-  let strength = 100;
+  const intensities = new Map();
+  let activePreset = null;
+  let selectedPreset = null;
+  let selectedStrength = 100;
   let favoritesOnly = false;
 
-  // Scale only the strength of an edit, while keeping structural values such as
-  // grain size, vignette midpoint and grading hue intact.
-  function scaleSettings(settings, amount) {
-    const t = amount / 100;
-    const fixed = new Set(['size', 'roughness', 'midpoint', 'feather', 'radius', 'masking', 'h', 'focus', 'angle', 'blades', 'catseye']);
-    const walk = (value, key = '') => {
-      if (typeof value === 'number') return fixed.has(key) ? value : value * t;
-      if (Array.isArray(value)) {
-        if (key === 'master' || key === 'r' || key === 'g' || key === 'b') return value.map(([x, y]) => [x, x + (y - x) * t]);
-        return value.map((v) => typeof v === 'number' ? v * t : walk(v, key));
+  // Blend the original photo settings with the complete preset result.
+  function curveValue(points, x) {
+    if (!points?.length) return x;
+    if (x <= points[0][0]) return points[0][1];
+    for (let i = 1; i < points.length; i++) {
+      const [x1, y1] = points[i - 1], [x2, y2] = points[i];
+      if (x <= x2) {
+        const t = x2 === x1 ? 0 : (x - x1) / (x2 - x1);
+        return y1 + (y2 - y1) * t;
       }
-      if (!value || typeof value !== 'object') return value;
-      if (key === 'bw') return t >= 0.5 ? value : false;
-      const out = {};
-      for (const [k, v] of Object.entries(value)) out[k] = walk(v, k);
-      return out;
-    };
-    return walk(settings);
+    }
+    return points[points.length - 1][1];
   }
 
-  const lookFor = (p) => {
-    const settings = scaleSettings(p.settings, strength);
-    // Keep adaptive Auto exposure outside the strength control: strength changes the
-    // creative look, not the photo-specific exposure fit.
-    return p.partial ? settings : app.presetLook({ ...p, settings });
-  };
+  function blendValue(a, b, t, key = '') {
+    if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * t;
+
+    if (Array.isArray(a) && Array.isArray(b)) {
+      if (['master', 'r', 'g', 'b'].includes(key) &&
+          a.every(v => Array.isArray(v) && v.length === 2) &&
+          b.every(v => Array.isArray(v) && v.length === 2)) {
+        return b.map(([x, y]) => [x, curveValue(a, x) + (y - curveValue(a, x)) * t]);
+      }
+      if (a.length === b.length) return b.map((v, i) => blendValue(a[i], v, t, key));
+      return t < 0.5 ? a : b;
+    }
+
+    if (a && b && typeof a === 'object' && typeof b === 'object') {
+      const out = {};
+      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+        if (!(k in a)) out[k] = b[k];
+        else if (!(k in b)) out[k] = a[k];
+        else out[k] = blendValue(a[k], b[k], t, k);
+      }
+      return out;
+    }
+
+    return t < 0.5 ? a : b;
+  }
+
+  function blendSettings(base, target, amount) {
+    return blendValue(base, target, Math.max(0, Math.min(100, amount)) / 100);
+  }
+
+  function makeTarget(p, base) {
+    const result = withSettings(app.params, app.presetLook(p), app.img.aspect);
+    return developSettings(result);
+  }
+
+  function lookFor(p, amount = 100) {
+    const key = presetKey(p);
+    if (activePreset?.key === key) {
+      return blendSettings(activePreset.base, activePreset.target, amount);
+    }
+    const base = developSettings(app.params);
+    return blendSettings(base, makeTarget(p, base), amount);
+  }
+
+  function applyPreset(p, amount) {
+    const key = presetKey(p);
+    if (activePreset?.key !== key) {
+      const base = developSettings(app.params);
+      activePreset = { key, base, target: makeTarget(p, base) };
+    }
+    app.applySettings(
+      blendSettings(activePreset.base, activePreset.target, amount),
+      `${p.name} · ${Math.round(amount)}%`
+    );
+  }
 
   function card(p, user) {
     const cv = el('canvas', { class: 'preset-thumb', width: 1, height: 1 });
-    const favorite = loadFavorites().has(presetKey(p));
+    const key = presetKey(p);
+    const amount = () => intensities.get(key) ?? 100;
+    const favorite = loadFavorites().has(key);
+
     const star = iconButton('star', favorite ? 'Remove from favorites' : 'Add to favorites', (e) => {
       e.stopPropagation();
-      const set = loadFavorites(), key = presetKey(p);
+      const set = loadFavorites();
       if (set.has(key)) set.delete(key); else set.add(key);
       saveFavorites(set);
       build();
     }, 'sm preset-fav' + (favorite ? ' on' : ''));
-    const c = el('button', { class: 'preset', title: `Apply ${p.name}` }, cv, el('span', { class: 'preset-name' }, p.name), star,
+
+    const c = el('button', { class: 'preset', title: `Apply ${p.name}` },
+      cv, el('span', { class: 'preset-name' }, p.name), star,
       user ? iconButton('trash', 'Delete preset', (e) => {
         e.stopPropagation();
         saveUser(loadUser().filter((x) => x.id !== p.id));
         build();
-      }, 'sm preset-del') : null);
-    c.addEventListener('mouseenter', () => app.previewSettings(lookFor(p)));
+      }, 'sm preset-del') : null
+    );
+
+    c.addEventListener('mouseenter', () => app.previewSettings(lookFor(p, amount())));
     c.addEventListener('mouseleave', () => app.previewSettings(null));
     c.addEventListener('click', () => {
       app.previewSettings(null);
-      app.applySettings(lookFor(p), `${p.name}${strength === 100 ? '' : ` · ${strength}%`}`);
+      selectedPreset = p;
+      selectedStrength = 100;
+      intensities.set(presetKey(p), 100);
+      applyPreset(p, 100);
+      const range = root.querySelector('.preset-intensity input[type="range"]');
+      const value = root.querySelector('.preset-intensity input.val');
+      if (range) range.value = '100';
+      if (value) value.value = '100%';
+      renderThumbs();
     });
-    cards.push({ cv, preset: p });
+
+    cards.push({ cv, preset: p, amount, done: false });
     return c;
   }
 
   function build() {
     root.textContent = '';
     cards = [];
+
+    const intensityCtl = slider({
+      label: 'Intensity',
+      min: 0, max: 100, def: 100,
+      get: () => selectedStrength,
+      set: (v) => {
+        selectedStrength = v;
+        if (!selectedPreset) return;
+        intensities.set(presetKey(selectedPreset), v);
+        if (activePreset?.key === presetKey(selectedPreset)) {
+          app.previewSettings(blendSettings(activePreset.base, activePreset.target, v));
+        }
+      },
+      commit: () => {
+        if (selectedPreset && activePreset?.key === presetKey(selectedPreset)) {
+          app.previewSettings(null);
+          app.applySettings(
+            blendSettings(activePreset.base, activePreset.target, selectedStrength),
+            `${selectedPreset.name} · ${Math.round(selectedStrength)}%`
+          );
+        }
+      },
+      format: (v) => `${Math.round(v)}%`,
+    });
+    intensityCtl.el.classList.add('preset-intensity');
+    root.append(intensityCtl.el);
     const user = loadUser();
     // Lightroom .xmp / .lrtemplate presets, or zip packs of them (lrpresets.js).
     const importLr = () => {
@@ -132,17 +220,11 @@ export function buildPresetsPanel(app) {
       ]);
     }, 'sm');
     const mine = section('Your presets', { id: 'presets-user', right: more, badge: { icon: 'save', color: 'linear-gradient(135deg,#34d399,#0ea5e9)' } });
-    const strengthCtl = slider({
-      label: 'Preset strength', min: 0, max: 100, def: 100, get: () => strength,
-      set: (v) => { strength = v; cards.forEach((c) => { c.done = false; }); app.requestRender(); renderThumbs(); },
-      format: (v) => `${Math.round(v)}%`,
-    });
-    mine.body.append(strengthCtl.el);
     const nameInput = el('input', { class: 'text-input', id: 'presetName', value: `My preset ${user.length + 1}`, spellcheck: 'false', 'aria-label': 'Preset name' });
     const save = () => {
       const name = nameInput.value.trim();
       if (!name) return;
-      saveUser([...user, { id: Date.now().toString(36), name, ...app.lookOfCurrent(developSettings(app.params)) }]);
+      saveUser([...user, { id: Date.now().toString(36), name, settings: developSettings(app.params), adaptive: false }]);
       app.toast(`Saved “${name}”`);
       build();
     };
@@ -197,6 +279,7 @@ export function buildPresetsPanel(app) {
       s.body.append(el('div', { class: 'preset-grid' }, PRESETS.filter((p) => p.group === g && visible(p)).map((p) => card(p, false))));
       root.append(s.el);
     }
+
     renderThumbs();
   }
 
@@ -211,7 +294,7 @@ export function buildPresetsPanel(app) {
       while (c && (c.done || !c.cv.offsetParent)) c = cards[i++];
       if (!c) { app.requestRender(); return; }
       c.done = true;
-      const params = withSettings(app.params, lookFor(c.preset), app.img.aspect);
+      const params = withSettings(app.params, lookFor(c.preset, c.amount()), app.img.aspect);
       params.masks = [];
       const img = app.renderSmall(params, 144);
       if (img) {

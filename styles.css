@@ -1965,3 +1965,14 @@ body[data-mode="edit"] .pp-card.pp-job { bottom: auto; }
     min-height: 0;
   }
 }
+
+/* Preset intensity stays visible while preset sections scroll. */
+.preset-intensity {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--panel);
+  padding: 10px 12px;
+  margin: 0 -12px 12px;
+  border-bottom: 1px solid var(--line);
+}

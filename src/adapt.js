@@ -4,7 +4,10 @@
 // lands at the same result on a dark photo and a bright one.
 // Copyright © 2026 the Rembrandt contributors. Licensed under the GNU GPL v3 or later (see LICENSE).
 import { clamp, srgbToLinear } from './util.js';
-import { toneInv, MIDDLE_GREY as GREY, solveWhiteBalance } from '../engine/src/color.js';
+import {
+  toneInv, MIDDLE_GREY as GREY, solveWhiteBalance,
+  oklab, SRGB_TO_REC2020, hueToOkDir,
+} from '../engine/src/color.js';
 
 // `sample`: { data (RGBA bytes), w, h } of the photo with no edits.
 export function toneBase(sample) {
@@ -42,7 +45,7 @@ export function toneBase(sample) {
   // Blend the median with the centre of the middle 30% of the histogram. The median
   // alone is easily biased by a large black foreground or a bright sky, while the
   // middle band keeps the subject's exposure stable in both cases.
-  const midAnchor = med * 0.7 + ((p35 + p65) / 2) * 0.3;
+  const midAnchor = q(0.30) * 0.65 + med * 0.35;
   // Start from the mid-tone, then make the exposure conservative when the upper end
   // is already clipping. Highlight recovery handles the remaining upper-end detail,
   // so exposure itself does not make an otherwise good subject look too dark.
@@ -55,6 +58,7 @@ export function toneBase(sample) {
     : Math.max(-0.52, exposureDelta * 0.5);
   exposure -= clamp((hiClip - 0.005) * 1.8, 0, 0.3);
   exposure -= clamp((p995 - 3.2) * 0.08, 0, 0.2);
+  if (hiClip < 0.05) exposure = Math.max(exposure, -0.18);
   exposure = Math.round(clamp(exposure, -2.5, 2.5) * 100) / 100;
   const h2 = hi + exposure, h995 = p995 + exposure, l2 = lo + exposure;
   const spread = p90 - p10;
@@ -106,10 +110,147 @@ export function whiteBalanceBase(sample, mask = null) {
   const wb = solveWhiteBalance(sum.map((v) => v / weight));
   const confidence = clamp(candidates / Math.max(40, sample.w * sample.h / step * 0.08), 0, 1);
   return {
-    temp: Math.round(clamp(wb.temp * confidence, -65, 65)),
-    tint: Math.round(clamp(wb.tint * confidence, -45, 45)),
+    temp: Math.round(clamp(wb.temp * Math.max(0.75, confidence), -65, 65)),
+    tint: Math.round(clamp(wb.tint * Math.max(0.75, confidence), -45, 45)),
     confidence,
   };
+}
+
+
+// Estimate restrained HSL, RGB curve and zone grading corrections from the
+// unedited image. Corrections are relative to the image's own mid-tone colour,
+// so naturally warm or colourful photographs are not forced into a preset.
+export function colorBase(sample) {
+  const identity = [[0, 0], [1, 1]];
+  const curve = { master: identity, r: identity, g: identity, b: identity };
+  const hsl = {
+    hue: Array(8).fill(0),
+    sat: Array(8).fill(0),
+    lum: Array(8).fill(0),
+  };
+  const grading = {
+    shadows: { h: 220, s: 0, l: 0 },
+    midtones: { h: 30, s: 0, l: 0 },
+    highlights: { h: 45, s: 0, l: 0 },
+    global: { h: 30, s: 0, l: 0 },
+    blending: 50,
+    balance: 0,
+  };
+
+  if (!sample?.data || !sample.w || !sample.h)
+    return { hsl, curve, grading };
+
+  const centres = [25, 58, 100, 140, 195, 258, 298, 338];
+  const bins = centres.map(() => ({ chroma: 0, weight: 0 }));
+  const zones = Array.from({ length: 3 }, () => ({
+    a: 0, b: 0, weight: 0,
+    rgb: [0, 0, 0],
+  }));
+  const step = Math.max(1, Math.floor(sample.w * sample.h / 60000)) * 4;
+  const d = sample.data;
+
+  for (let i = 0; i + 2 < d.length; i += step) {
+    if (d[i + 3] !== undefined && d[i + 3] < 8) continue;
+
+    const rgb = [
+      srgbToLinear(d[i] / 255),
+      srgbToLinear(d[i + 1] / 255),
+      srgbToLinear(d[i + 2] / 255),
+    ];
+    const Y = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    if (Y < 0.008 || Y > 0.95) continue;
+
+    const rec = SRGB_TO_REC2020.map(row =>
+      row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2]
+    );
+    const [L, a, b] = oklab(rec);
+    const C = Math.hypot(a, b);
+
+    // Only low-chroma pixels are reliable indicators of a colour cast.
+    if (C < 0.055 && L > 0.12 && L < 0.92) {
+      const z = L < 0.38 ? 0 : L < 0.72 ? 1 : 2;
+      const w = 1 - C / 0.055;
+      zones[z].a += a * w;
+      zones[z].b += b * w;
+      zones[z].weight += w;
+      for (let c = 0; c < 3; c++) zones[z].rgb[c] += rgb[c] * w;
+    }
+
+    // HSL hue bins use the same Oklab hue centres as the editor shader.
+    if (C > 0.025) {
+      const hue = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360;
+      let best = -1, bestWeight = 0;
+      for (let k = 0; k < 8; k++) {
+        let delta = ((hue - centres[k] + 540) % 360) - 180;
+        const prev = centres[(k + 7) % 8];
+        const next = centres[(k + 1) % 8];
+        const left = (centres[k] - prev + 360) % 360;
+        const right = (next - centres[k] + 360) % 360;
+        const width = delta < 0 ? left : right;
+        const w = Math.abs(delta) >= width ? 0 :
+          0.5 + 0.5 * Math.cos(delta / width * Math.PI);
+        if (w > bestWeight) { best = k; bestWeight = w; }
+      }
+      if (best >= 0) {
+        bins[best].chroma += C * bestWeight;
+        bins[best].weight += bestWeight;
+      }
+    }
+  }
+
+  // Correct only a meaningful difference between tonal zones.
+  const means = zones.map(z => z.weight > 8
+    ? [z.a / z.weight, z.b / z.weight]
+    : null);
+  const valid = means.filter(Boolean);
+  if (valid.length >= 2) {
+    const global = [
+      valid.reduce((v, x) => v + x[0], 0) / valid.length,
+      valid.reduce((v, x) => v + x[1], 0) / valid.length,
+    ];
+
+    const toHue = (a, b) => {
+      let bestHue = 0, bestDot = -Infinity;
+      const n = Math.hypot(a, b) || 1;
+      for (let h = 0; h < 360; h += 2) {
+        const dir = hueToOkDir(h);
+        const dot = (dir[0] * a + dir[1] * b) / n;
+        if (dot > bestDot) { bestDot = dot; bestHue = h; }
+      }
+      return bestHue;
+    };
+
+    for (let z = 0; z < 3; z++) {
+      if (!means[z]) continue;
+      const da = means[z][0] - global[0];
+      const db = means[z][1] - global[1];
+      const amount = Math.hypot(da, db);
+      if (amount < 0.006) continue;
+
+      const sat = Math.round(clamp(amount * 1000, 0, 5));
+      const grade = {
+        h: toHue(-da, -db),
+        s: sat,
+        l: 0,
+      };
+      grading[z === 0 ? 'shadows' : z === 1 ? 'midtones' : 'highlights'] = grade;
+    }
+  }
+
+  // Gently restrain unusually strong yellow/green contamination.
+  // Orange is deliberately protected because it commonly contains skin.
+  const averages = bins.map(x => x.weight > 5 ? x.chroma / x.weight : 0);
+  const populated = averages.filter(x => x > 0).sort((a, b) => a - b);
+  if (populated.length >= 4) {
+    const baseline = populated[Math.floor(populated.length * 0.5)];
+    for (const k of [2, 3]) {
+      if (averages[k] > baseline * 1.65 && averages[k] > 0.075) {
+        hsl.sat[k] = -Math.round(clamp((averages[k] / baseline - 1.65) * 7, 0, 7));
+      }
+    }
+  }
+
+  return { hsl, curve, grading };
 }
 
 // A small, dependency-free fallback for photos without ISO metadata. It measures
@@ -131,26 +272,68 @@ export function noiseBase(sample) {
 // Small local exposure correction for an AI-selected subject. The global Auto pass
 // already handles the frame; this only prevents a very dark or bright subject from
 // being left behind by that global decision.
-export function maskedExposure(sample, mask) {
+
+// Regional exposure correction using a target sRGB brightness.
+export function maskedExposure(
+  sample,
+  mask,
+  {
+    invert = false,
+    baseExposure = 0,
+    target = 60,
+    low = 45,
+    high = 75,
+  } = {},
+) {
+  if (!sample?.data || !mask?.w || !mask?.h) return 0;
+
   const step = Math.max(1, Math.floor((sample.w * sample.h) / 60000)) * 4;
-  const evs = [];
-  for (let i = 0; i < sample.data.length; i += step) {
-    const px = (i / 4) % sample.w, py = Math.floor(i / 4 / sample.w);
+  const values = [];
+  const d = sample.data;
+  const maskData = mask.u8 || mask.data;
+
+  for (let i = 0; i + 3 < d.length; i += step) {
+    if (d[i + 3] < 8) continue;
+
+    const px = (i / 4) % sample.w;
+    const py = Math.floor(i / 4 / sample.w);
     const mx = Math.min(mask.w - 1, Math.floor(px * mask.w / sample.w));
     const my = Math.min(mask.h - 1, Math.floor(py * mask.h / sample.h));
-    if ((mask.data?.[my * mask.w + mx] ?? mask.u8?.[my * mask.w + mx] ?? 0) < 128) continue;
-    const d = sample.data, y = 0.2126 * srgbToLinear(d[i] / 255) + 0.7152 * srgbToLinear(d[i + 1] / 255) + 0.0722 * srgbToLinear(d[i + 2] / 255);
-    evs.push(Math.log2(Math.max(toneInv(y), 1e-5) / GREY));
+    const mi = my * mask.w + mx;
+
+    const value = mask.u8
+      ? (maskData[mi] ?? 0)
+      : (maskData?.[mi] ?? 0) * 255;
+
+    if (invert ? value >= 128 : value < 128) continue;
+
+    const y =
+      0.2126 * srgbToLinear(d[i] / 255) +
+      0.7152 * srgbToLinear(d[i + 1] / 255) +
+      0.0722 * srgbToLinear(d[i + 2] / 255);
+
+    const brightness = y <= 0.0031308
+      ? 12.92 * y
+      : 1.055 * Math.pow(y, 1 / 2.4) - 0.055;
+
+    values.push(brightness * 100);
   }
-  if (evs.length < 20) return 0;
-  evs.sort((a, b) => a - b);
-  const median = evs[Math.floor(evs.length * 0.5)];
-  const delta = -0.12 - median;
-  const exposure = delta >= 0
-    ? delta < 0.65 ? delta * 0.48 : 0.31 + (delta - 0.65) * 0.7
-    : delta * 0.42;
-  return Math.round(clamp(exposure, -0.28, 0.5) * 100) / 100;
+
+  if (values.length < 20) return 0;
+
+  values.sort((a, b) => a - b);
+  const median = values[Math.floor(values.length * 0.5)];
+
+  if (median >= low && median <= high) return 0;
+
+  const currentLinear = srgbToLinear(clamp(median / 100, 0.001, 1));
+  const targetLinear = srgbToLinear(target / 100);
+
+  const delta = Math.log2(targetLinear / currentLinear) - baseExposure;
+
+  return Math.round(clamp(delta, -1.0, 1.0) * 100) / 100;
 }
+
 
 // Tone settings of a preset placed on top of the photo's base (adds; the rest of the preset as is).
 export function adapt(settings, base) {

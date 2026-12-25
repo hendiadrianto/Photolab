@@ -221,26 +221,104 @@ void main() {
   o = vec4(c, src.a);
 }`;
 
-// After Lens Blur: directional motion blur on the background.
+// Linear and circular motion blur. Linear protects the detected subject;
+// Circular uses an organic, feathered boundary and intentionally affects objects.
 const MOTION = HEAD + MAPS + `
 uniform sampler2D uIn;
-uniform vec2 uDir;      // full blur length in uv, along the chosen angle
-uniform float uProtect;
+uniform vec2 uDir;
+uniform vec2 uCenter;
+uniform float uRadius;
+uniform float uAmount;
+uniform float uLength;
+uniform float uAspect;
+uniform float uMode;
 in vec2 vUv; out vec4 o;
+
+float organicEdge(float a) {
+  return 1.0
+    + 0.075 * sin(a * 3.0 + 0.7)
+    + 0.045 * sin(a * 7.0 - 1.3)
+    + 0.025 * sin(a * 11.0 + 2.1);
+}
+
 void main() {
   vec4 src = textureLod(uIn, vUv, 0.0);
-  float keep = uProtect > 0.5 ? smoothstep(0.3, 0.85, subjAt(vUv)) : 0.0;
-  if (keep > 0.98) { o = src; return; }
-  vec3 acc = vec3(0.0); float ws = 0.0;
-  for (int i = -24; i <= 24; i++) {
-    vec2 uv = vUv + uDir * (float(i) / 48.0);
-    // The subject doesn't smear into the background.
-    float w = 1.0 - (uProtect > 0.5 ? smoothstep(0.3, 0.85, subjAt(uv)) : 0.0) * 0.9;
-    acc += textureLod(uIn, uv, 0.0).rgb * w; ws += w;
+  if (uAmount <= 0.001 || uLength <= 0.001) {
+    o = src;
+    return;
   }
-  o = vec4(mix(acc / max(ws, 1e-4), src.rgb, keep), src.a);
-}`;
 
+  vec3 acc = vec3(0.0);
+  float weight = 0.0;
+  float blend = clamp(uAmount, 0.0, 1.0);
+
+  if (uMode < 0.5) {
+    // Linear: organic sharp islands inside the subject, with motion blur
+    // passing through the remaining subject areas.
+    float subject = uHasSubj == 1
+      ? smoothstep(0.18, 0.78, subjAt(vUv))
+      : 0.0;
+
+    // Distorted low-frequency pattern creates irregular protected regions.
+    float pattern = 0.5
+      + 0.22 * sin(vUv.x * 19.0 + sin(vUv.y * 13.0) * 2.0)
+      + 0.18 * sin(vUv.y * 17.0 + sin(vUv.x * 11.0) * 2.0);
+
+    float sharpIslands = smoothstep(0.48, 0.72, pattern);
+    float protect = subject * sharpIslands * 0.90;
+
+    float travel = uLength * 0.0018;
+    for (int i = -24; i <= 24; i++) {
+      float t = float(i) / 24.0;
+      vec2 uv = vUv + uDir * (t * travel);
+      acc += textureLod(uIn, uv, 0.0).rgb;
+      weight += 1.0;
+    }
+
+    vec3 blurred = acc / max(weight, 0.001);
+    float motionBlend = blend * (1.0 - protect);
+    o = vec4(mix(src.rgb, blurred, motionBlend), src.a);
+    return;
+  }
+
+  // Circular: blur everything outside the organic circle. Inside, protect
+  // detected subjects while allowing other objects to keep moving.
+  vec2 delta = (vUv - uCenter) * vec2(uAspect, 1.0);
+  float dist = length(delta);
+  float angle = atan(delta.y, delta.x);
+  float radius = max(uRadius, 0.001) * organicEdge(angle);
+  float outside = smoothstep(radius * 0.88, radius * 1.18, dist);
+  float inside = 1.0 - smoothstep(radius * 0.72, radius * 1.08, dist);
+  float subject = uHasSubj == 1 ? smoothstep(0.18, 0.78, subjAt(vUv)) : 0.0;
+  float protect = subject * inside;
+  float motionMask = max(outside, inside * (1.0 - protect));
+
+  if (motionMask < 0.001) {
+    o = src;
+    return;
+  }
+
+  float maxAngle = uLength * 0.00055;
+  for (int i = -24; i <= 24; i++) {
+    float a = maxAngle * (float(i) / 24.0);
+    float c = cos(a);
+    float sn = sin(a);
+    vec2 rotated = vec2(
+      delta.x * c - delta.y * sn,
+      delta.x * sn + delta.y * c
+    );
+    vec2 uv = uCenter + rotated / vec2(uAspect, 1.0);
+    float sampleWeight = 1.0;
+    if (uHasSubj == 1) {
+      sampleWeight = 1.0 - smoothstep(0.28, 0.78, subjAt(uv));
+    }
+    acc += textureLod(uIn, uv, 0.0).rgb * sampleWeight;
+    weight += sampleWeight;
+  }
+
+  vec3 blurred = acc / max(weight, 0.001);
+  o = vec4(mix(src.rgb, blurred, blend * motionMask), src.a);
+}`;
 const programs = new WeakMap();
 const progs = (engine) => {
   let P = programs.get(engine);
@@ -307,7 +385,8 @@ export function studioActive(p) {
   return skyRep(a) || (a.enhance?.amount > 0) || (a.skin?.amount > 0) || (a.sky && (a.sky.deepen || a.sky.warmth || a.sky.saturation))
     || (a.relight && (a.relight.near || a.relight.far || a.relight.warmth)) || lightActive(a) || (a.atmos?.amount > 0) || (a.rays?.amount > 0);
 }
-export const motionActive = (p) => S(p).motion?.amount > 0;
+export const motionActive = (p) =>
+  S(p).linearMotion?.amount > 0 || S(p).circularMotion?.amount > 0;
 
 function maps() {
   return { uDepth: ai.tex.depth || ai.engine?.dummy, uSubj: ai.tex.subject || ai.engine?.dummy, uHasDepth: ai.tex.depth ? 1 : 0, uHasSubj: ai.tex.subject ? 1 : 0 };
@@ -362,15 +441,59 @@ export const studioPass = {
 };
 
 export const motionPass = {
-  key(p) { return motionActive(p) ? JSON.stringify([S(p).motion, ai.version, !!ai.tex.subject]) : ''; },
+  key(p) {
+    const a = S(p);
+    return motionActive(p)
+      ? JSON.stringify([a.linearMotion, a.circularMotion, ai.version, !!ai.tex.subject])
+      : '';
+  },
   run(engine, p, ctx, input) {
+    const a = S(p), L = engine.L;
     if (!motionActive(p)) return input;
-    const P = progs(engine), L = engine.L, m = S(p).motion, aspect = L.w / L.h;
-    const len = (m.amount / 100) * 0.12, ang = (m.angle || 0) * Math.PI / 180;
-    const mm = maps();
-    if (!L.T.motionOut) L.T.motionOut = engine.target(L.w, L.h, { mip: input.mip });
-    engine.draw(P.motion, { ...mm, uDepth: mm.uDepth || engine.dummy, uSubj: mm.uSubj || engine.dummy, uIn: input.tex,
-      uDir: [Math.cos(ang) * len / aspect, -Math.sin(ang) * len], uProtect: m.protect === false ? 0 : 1 }, L.T.motionOut);
-    return L.T.motionOut;
+
+    const P = progs(engine);
+    const aspect = L.w / L.h;
+    const m = maps();
+    m.uDepth ||= engine.dummy;
+    m.uSubj ||= engine.dummy;
+
+    let current = input;
+
+    const linear = a.linearMotion || {};
+    if (linear.amount > 0 && linear.length > 0) {
+      const angle = (linear.angle ?? 0) * Math.PI / 180;
+      const target = engine.target(L.w, L.h, { mip: input.mip });
+      engine.draw(P.motion, {
+        ...m,
+        uIn: current.tex,
+        uDir: [Math.cos(angle) / aspect, -Math.sin(angle)],
+        uCenter: [0.5, 0.5],
+        uRadius: 0.5,
+        uAmount: linear.amount / 100,
+        uLength: linear.length,
+        uAspect: aspect,
+        uMode: 0,
+      }, target);
+      current = target;
+    }
+
+    const circular = a.circularMotion || {};
+    if (circular.amount > 0 && circular.length > 0) {
+      const target = engine.target(L.w, L.h, { mip: input.mip });
+      engine.draw(P.motion, {
+        ...m,
+        uIn: current.tex,
+        uDir: [1 / aspect, 0],
+        uCenter: [(circular.x ?? 50) / 100, (circular.y ?? 50) / 100],
+        uRadius: (circular.radius ?? 50) / 100 * 0.5,
+        uAmount: circular.amount / 100,
+        uLength: circular.length,
+        uAspect: aspect,
+        uMode: 1,
+      }, target);
+      current = target;
+    }
+
+    return current;
   },
 };
