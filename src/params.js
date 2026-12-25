@@ -237,7 +237,62 @@ export const PRESETS = [
   { group: 'Color', name: 'Soft Daylight', settings: { exposure: 0.15, contrast: -8, highlights: -22, shadows: 24, whites: 8, blacks: 6, temp: 5, tint: 2, vibrance: 10, saturation: -5, texture: -10, clarity: -12, vignette: { amount: -8 } } },
   { group: 'Mood', name: 'Golden Hour', settings: { temp: 22, tint: 4, vibrance: 12, highlights: -15, grading: { highlights: { h: 40, s: 24, l: 0 }, shadows: { h: 15, s: 10, l: 0 } }, vignette: { amount: -12 } } },
   { group: 'Mood', name: 'Cool Morning', settings: { temp: -16, tint: -2, highlights: -18, shadows: 10, grading: { shadows: { h: 205, s: 18, l: 0 }, highlights: { h: 50, s: 6, l: 0 } } } },
-  { group: 'Mood', name: 'Moody', settings: { exposure: -0.25, contrast: 22, highlights: -32, shadows: -8, saturation: -16, clarity: 14, vignette: { amount: -28 }, grading: { shadows: { h: 200, s: 18, l: -6 }, highlights: { h: 38, s: 8, l: 0 } } } },
+  // Core looks
+  { group: 'Core', name: 'Moody', settings: {
+    exposure: -0.18, contrast: 32, highlights: -38, shadows: -18,
+    blacks: -18, saturation: -12, clarity: 16, dehaze: 8,
+    vignette: { amount: -24 },
+    grading: { shadows: { h: 212, s: 28, l: -6 }, highlights: { h: 36, s: 20, l: 2 }, balance: -8 }
+  } },
+  { group: 'Core', name: 'Cinematic', settings: {
+    contrast: 32, highlights: -32, shadows: 12, blacks: -16,
+    vibrance: 22, saturation: 4, dehaze: 10,
+    grading: { shadows: { h: 202, s: 30, l: -5 }, highlights: { h: 34, s: 32, l: 4 }, balance: 12 },
+    hsl: { hue: [0, -8, -6, 16, 2, -12, -6, 0], sat: [-6, 4, 8, 22, 10, 14, 4, 0], lum: [-4, -4, -4, 8, 5, -6, -4, 0] }
+  } },
+  { group: 'Core', name: 'Dramatic', settings: {
+    contrast: 42, highlights: -28, shadows: -12, whites: 14,
+    blacks: -28, clarity: 24, texture: 16, dehaze: 12,
+    saturation: 6, vignette: { amount: -18 }
+  } },
+  { group: 'Core', name: 'Vintage', settings: {
+    contrast: -8, highlights: -24, shadows: 18, whites: -8,
+    blacks: 12, temp: 12, tint: 4, vibrance: 8, saturation: -14,
+    grain: { amount: 22, size: 26 },
+    grading: { shadows: { h: 28, s: 12, l: 2 }, highlights: { h: 42, s: 16, l: 2 } }
+  } },
+  { group: 'Core', name: 'Cool', settings: {
+    temp: -18, tint: -4, contrast: 16, highlights: -24,
+    shadows: 14, whites: 6, blacks: -10, vibrance: 14, saturation: -6,
+    grading: { shadows: { h: 210, s: 24, l: -2 }, highlights: { h: 195, s: 12, l: 2 } }
+  } },
+  { group: 'Core', name: 'Bright', settings: {
+    exposure: 0.25, contrast: -6, highlights: -28, shadows: 28,
+    whites: 14, blacks: 8, vibrance: 20, saturation: 4,
+    texture: -4, clarity: 4
+  } },
+
+  { group: 'Core', name: 'Green Orange', settings: {
+    exposure: -0.05, contrast: 26, highlights: -28, shadows: 8,
+    whites: 8, blacks: -16, temp: 6, tint: 3,
+    vibrance: 28, saturation: 5, clarity: 12, dehaze: 6,
+    hsl: {
+      hue: [0, 2, -24, -14, -8, -18, 0, 0],
+      sat: [4, 30, -18, 24, -12, -30, -12, -8],
+      lum: [0, 12, -8, -10, -4, -14, -4, 0]
+    },
+    grading: {
+      shadows: { h: 155, s: 22, l: -5 },
+      midtones: { h: 32, s: 14, l: 1 },
+      highlights: { h: 38, s: 30, l: 4 },
+      balance: 16
+    },
+    curve: {
+      master: C([[0, 0], [0.25, 0.22], [0.5, 0.5], [0.75, 0.79], [1, 0.98]]),
+      b: C([[0, 0.015], [0.5, 0.49], [1, 0.97]])
+    }
+  } },
+
   { group: 'Mood', name: 'Teal & Orange', settings: {
   contrast: 34, vibrance: 38, saturation: 14, dehaze: 12,
   grading: {
@@ -249,19 +304,6 @@ export const PRESETS = [
     hue: [0, -12, -8, 38, 4, -24, -12, 0],
     sat: [-10, 12, 18, 48, 18, 24, 12, 8],
     lum: [0, -4, -6, 10, 8, -8, -5, 0]
-  }
-} },
-  { group: 'Mood', name: 'Cinematic', settings: {
-  contrast: 38, vibrance: 26, saturation: 8, dehaze: 14,
-  grading: {
-    shadows: { h: 205, s: 32, l: -6 },
-    highlights: { h: 34, s: 38, l: 5 },
-    balance: 14
-  },
-  hsl: {
-    hue: [0, -8, -5, 18, 2, -14, -8, 0],
-    sat: [-8, 4, 8, 24, 10, 12, 4, 0],
-    lum: [-6, -4, -5, 8, 6, -5, -4, 0]
   }
 } },
 { group: 'Creative', name: 'Cyberpunk', settings: {
@@ -333,6 +375,94 @@ export const PRESETS = [
   },
   ...EXTRA_PRESETS,
 ];
+
+
+// Named color characters for the complete preset collection.
+// HSL channel order: red, orange, yellow, green, aqua, blue, purple, magenta.
+const PRESET_COLOR_PROFILES = {
+  natural: { sat:[0,-3,-5,-6,0,-2,0,0] },
+  vivid: { sat:[2,5,3,4,5,5,2,2] },
+  landscape: { hue:[0,-2,-8,8,-5,-8,0,0], sat:[0,2,-8,12,8,8,-4,-4], lum:[0,5,2,3,4,-8,0,0] },
+  sunrise: { hue:[0,-3,-8,5,-4,-6,0,0], sat:[0,5,-8,8,4,5,-3,-3], lum:[0,5,0,3,2,-5,0,0], grading:{highlights:{h:38,s:18,l:2},shadows:{h:205,s:8,l:-1}} },
+  green: { hue:[0,-4,-10,10,-8,-8,0,0], sat:[0,2,-12,14,6,4,-5,-5], lum:[0,4,0,6,2,-4,0,0] },
+  street: { hue:[0,-4,-8,4,-5,-8,0,0], sat:[-4,2,-8,-8,2,4,-5,-5], lum:[0,2,-2,-4,0,-6,0,0] },
+  streetBlue: { hue:[0,-5,-10,4,-8,-12,0,0], sat:[-5,-4,-8,-12,8,12,-5,-5], lum:[0,2,-2,-4,3,-5,0,0], grading:{shadows:{h:205,s:20,l:-2},highlights:{h:195,s:10,l:1}} },
+  portrait: { hue:[0,1,-3,-5,0,0,0,0], sat:[-5,-4,-10,-12,-5,-8,-5,-5], lum:[2,8,2,-2,0,0,0,0], grading:{highlights:{h:38,s:8,l:2},shadows:{h:210,s:5,l:0}} },
+  creamy: { hue:[0,2,-4,-8,0,0,0,0], sat:[-6,-5,-12,-16,-8,-10,-6,-6], lum:[2,10,2,-2,0,0,0,0], grading:{highlights:{h:40,s:12,l:3},shadows:{h:30,s:5,l:1}} },
+  newborn: { hue:[0,1,-4,-8,0,0,0,0], sat:[-8,-6,-12,-16,-8,-10,-8,-8], lum:[2,10,2,-3,0,0,0,0], grading:{highlights:{h:42,s:10,l:3},shadows:{h:35,s:5,l:1}} },
+  wedding: { hue:[0,1,-5,-8,0,0,0,0], sat:[-8,-6,-12,-15,-8,-10,-8,-8], lum:[2,8,2,-2,0,0,0,0], grading:{highlights:{h:42,s:12,l:3},shadows:{h:28,s:7,l:1}} },
+  food: { hue:[0,2,-5,-8,0,-3,0,0], sat:[2,8,-8,-12,0,-5,-4,-4], lum:[0,5,0,-3,0,-3,0,0], grading:{highlights:{h:38,s:12,l:2},shadows:{h:28,s:5,l:0}} },
+  night: { hue:[0,-5,-8,-5,8,-10,0,0], sat:[-5,-8,-10,-12,10,12,2,2], lum:[0,-2,-4,-8,3,-8,0,0], grading:{shadows:{h:210,s:20,l:-4},highlights:{h:195,s:8,l:0}} },
+  milky: { hue:[0,-3,-8,-8,10,-12,0,0], sat:[-4,-6,-10,-12,12,16,2,2], lum:[0,-2,-4,-8,5,-10,0,0], grading:{shadows:{h:220,s:14,l:-3},highlights:{h:205,s:8,l:1}} },
+  travel: { hue:[0,-2,-6,4,-4,-6,0,0], sat:[0,3,-8,5,3,5,-3,-3], lum:[0,4,0,3,2,-5,0,0], grading:{highlights:{h:38,s:12,l:2},shadows:{h:205,s:8,l:0}} },
+  bali: { hue:[0,-4,-8,6,-4,-8,0,0], sat:[-4,2,-12,5,2,5,-4,-4], lum:[0,3,-2,2,2,-6,0,0], grading:{shadows:{h:28,s:12,l:0},highlights:{h:40,s:16,l:2}} },
+  film: { hue:[0,2,-5,-8,0,-3,0,0], sat:[-8,-6,-12,-14,-8,-10,-5,-5], lum:[2,5,0,-2,0,-3,0,0], grading:{shadows:{h:205,s:10,l:1},highlights:{h:38,s:12,l:2}} },
+  sepia: { hue:[0,0,0,0,0,0,0,0], sat:[-20,-20,-20,-20,-20,-20,-20,-20], grading:{shadows:{h:30,s:22,l:1},midtones:{h:35,s:25,l:1},highlights:{h:42,s:18,l:2}} },
+  desert: { hue:[0,3,-8,-12,-4,-8,0,0], sat:[-4,8,-8,-14,-5,-8,-4,-4], lum:[0,5,0,-4,0,-5,0,0], grading:{highlights:{h:42,s:22,l:3},shadows:{h:28,s:10,l:0}} },
+  kodachrome: { hue:[0,2,-8,-8,0,-5,0,0], sat:[-2,8,-10,-10,0,4,-3,-3], lum:[0,4,-2,-3,0,-5,0,0], grading:{highlights:{h:38,s:14,l:2},shadows:{h:205,s:8,l:0}} },
+  portra: { hue:[0,2,-5,-8,0,-3,0,0], sat:[-8,-5,-12,-14,-8,-10,-5,-5], lum:[2,8,0,-3,0,-3,0,0], grading:{highlights:{h:38,s:12,l:2},shadows:{h:28,s:8,l:1}} },
+  moody: { hue:[0,-4,-8,4,-4,-8,0,0], sat:[-8,-8,-14,-16,-8,-8,-5,-5], lum:[0,2,-3,-5,-2,-8,0,0], grading:{shadows:{h:212,s:28,l:-5},highlights:{h:36,s:18,l:2}} },
+  cinematic: { hue:[0,-8,-10,12,-4,-12,-4,0], sat:[-8,-2,-10,-18,8,10,-4,-4], lum:[0,2,-4,-5,3,-8,-2,0], grading:{shadows:{h:202,s:30,l:-4},highlights:{h:34,s:28,l:3}} },
+  dramatic: { hue:[0,-3,-8,4,-4,-8,0,0], sat:[-3,4,-8,-10,0,3,-3,-3], lum:[0,0,-3,-5,-2,-8,0,0], grading:{shadows:{h:215,s:12,l:-4},highlights:{h:38,s:10,l:1}} },
+  vintage: { hue:[0,2,-8,-10,0,-5,0,0], sat:[-14,-10,-16,-18,-12,-14,-8,-8], lum:[3,6,0,-3,0,-4,0,0], grading:{shadows:{h:28,s:14,l:2},highlights:{h:42,s:18,l:3}} },
+  cool: { hue:[0,-5,-10,-4,8,-12,0,0], sat:[-8,-10,-12,-12,10,12,0,0], lum:[0,-2,-4,-4,3,-6,0,0], grading:{shadows:{h:210,s:24,l:-2},highlights:{h:195,s:12,l:1}} },
+  bright: { hue:[0,0,-5,-5,0,-3,0,0], sat:[-3,2,-8,-8,0,0,-3,-3], lum:[2,6,2,0,2,0,0,0], grading:{highlights:{h:42,s:8,l:3},shadows:{h:35,s:4,l:1}} },
+  teal: { hue:[0,-10,-12,18,-4,-18,-8,0], sat:[-10,8,-10,-18,18,22,-4,-4], lum:[0,0,-4,-6,4,-8,-2,0], grading:{shadows:{h:202,s:48,l:-5},highlights:{h:32,s:48,l:5}} },
+  cyber: { hue:[0,-18,-24,18,-12,28,12,0], sat:[4,18,28,22,18,38,30,18], lum:[-6,-8,-10,4,4,-8,-5,0], grading:{shadows:{h:190,s:62,l:-8},highlights:{h:315,s:58,l:5}} },
+  luxury: { hue:[0,0,-5,-8,0,-4,0,0], sat:[-8,-8,-14,-18,-10,-12,-6,-6], lum:[0,4,0,-3,0,-4,0,0], grading:{highlights:{h:40,s:10,l:2},shadows:{h:30,s:6,l:0}} },
+  monochrome: { sat:[-100,-100,-100,-100,-100,-100,-100,-100] },
+  bwSoft: { sat:[-100,-100,-100,-100,-100,-100,-100,-100], lum:[2,5,0,0,0,-3,0,0] },
+};
+
+const PRESET_COLOR_PROFILE_BY_NAME = {
+  'Natural':'natural', 'Vivid':'vivid', 'Landscape Pop':'landscape',
+  'Portrait Glow':'portrait', 'Clean Editorial':'natural', 'Soft Daylight':'portrait',
+  'Golden Hour':'sunrise', 'Cool Morning':'cool',
+  'Moody':'moody', 'Cinematic':'cinematic', 'Dramatic':'dramatic',
+  'Vintage':'vintage', 'Cool':'cool', 'Bright':'bright',
+  'Teal & Orange':'teal', 'Cyberpunk':'cyber',
+  'Quiet Luxury':'luxury', 'Night Cinema':'night',
+  'Soft Matte':'bwSoft', 'Faded Film':'film', 'Chrome':'street',
+  'Warm Analog':'vintage', 'Street Chrome':'street', 'B&W Classic':'monochrome',
+  'B&W High Contrast':'monochrome', 'B&W Soft':'bwSoft',
+  'Wedding Skin Cool Editorial':'wedding',
+  'Beautiful Sunrise':'sunrise', 'Cinematic HDR':'cinematic',
+  'Black and White HDR':'monochrome', 'The Summit':'landscape',
+  'Rising Star':'landscape', 'Green Hills':'green',
+  'Street View':'street', 'Busy City':'street', 'Street Blue':'streetBlue',
+  'Eric Kim Street':'street', 'Portrait':'portrait',
+  'Shutter Pulse Cinematic':'cinematic', 'Mobile Portrait':'portrait',
+  'Creamy Portrait':'creamy', 'Shadowze':'monochrome', 'Contrast Noir':'monochrome',
+  'Tiny Smile':'newborn', 'WeEdit Newborn':'newborn', 'Whispys':'newborn',
+  'Mini Enlighten':'wedding', 'Take A Vow':'wedding',
+  'Greater Than Gatsby Wedding':'wedding',
+  "Dani's Cookings":'food', 'Food':'food',
+  'City at Night':'night', 'Milky Way':'milky',
+  'Travel by Nomanbefore':'travel', 'Travel Presets':'travel', 'Bali Mood':'bali',
+  '35mm':'film', 'Seeped in Sepia':'sepia', 'Holga':'vintage',
+  'Historian':'monochrome', 'Desert Sun':'desert',
+  'Kodachrome':'kodachrome', 'Kodak Portra':'portra',
+};
+
+function applyPresetColorCharacters(presets) {
+  for (const preset of presets) {
+    const profile = PRESET_COLOR_PROFILES[PRESET_COLOR_PROFILE_BY_NAME[preset.name]];
+    if (!profile) continue;
+    const settings = preset.settings;
+    const old = settings.hsl || {};
+    const add = (a, b) => b.map((v, i) => Math.max(-100, Math.min(100, (a?.[i] || 0) + v)));
+    settings.hsl = {
+      ...old,
+      ...(profile.hue ? {hue:add(old.hue, profile.hue)} : {}),
+      ...(profile.sat ? {sat:add(old.sat, profile.sat)} : {}),
+      ...(profile.lum ? {lum:add(old.lum, profile.lum)} : {}),
+    };
+    if (profile.grading) {
+      settings.grading = {...(settings.grading || {}), ...profile.grading};
+    }
+  }
+}
+applyPresetColorCharacters(PRESETS);
 
 export function aspectRatioOf(g, imgAspect) {
   const natural = g.rot90 % 2 ? 1 / imgAspect : imgAspect;

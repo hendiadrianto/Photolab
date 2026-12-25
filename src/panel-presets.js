@@ -40,6 +40,7 @@ export function buildPresetsPanel(app) {
   let cards = [];
   const intensities = new Map();
   let activePreset = null;
+  let presetBase = null;
   let selectedPreset = null;
   let selectedStrength = 100;
   let favoritesOnly = false;
@@ -88,9 +89,24 @@ export function buildPresetsPanel(app) {
     return blendValue(base, target, Math.max(0, Math.min(100, amount)) / 100);
   }
 
+  // Presets only modify global tone and color; all other edits stay untouched.
+  const PRESET_FIELDS = [
+    'exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks',
+    'temp', 'tint', 'vibrance', 'saturation', 'bw',
+    'hsl', 'pointColor', 'grading', 'curve',
+  ];
+
+  function copyPresetData(value) {
+    return value == null ? value : JSON.parse(JSON.stringify(value));
+  }
+
   function makeTarget(p, base) {
-    const result = withSettings(app.params, app.presetLook(p), app.img.aspect);
-    return developSettings(result);
+    const target = copyPresetData(base);
+    const styled = withSettings(base, app.presetLook(p), app.img.aspect);
+    for (const field of PRESET_FIELDS) {
+      if (field in styled) target[field] = copyPresetData(styled[field]);
+    }
+    return target;
   }
 
   function lookFor(p, amount = 100) {
@@ -98,16 +114,16 @@ export function buildPresetsPanel(app) {
     if (activePreset?.key === key) {
       return blendSettings(activePreset.base, activePreset.target, amount);
     }
-    const base = developSettings(app.params);
+    const base = copyPresetData(presetBase || app.params);
     return blendSettings(base, makeTarget(p, base), amount);
   }
 
   function applyPreset(p, amount) {
     const key = presetKey(p);
-    if (activePreset?.key !== key) {
-      const base = developSettings(app.params);
-      activePreset = { key, base, target: makeTarget(p, base) };
-    }
+    // Keep one original baseline while switching between presets.
+    if (!presetBase) presetBase = copyPresetData(app.params);
+    const base = copyPresetData(presetBase);
+    activePreset = { key, base, target: makeTarget(p, base) };
     app.applySettings(
       blendSettings(activePreset.base, activePreset.target, amount),
       `${p.name} · ${Math.round(amount)}%`
