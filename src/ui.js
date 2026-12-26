@@ -1,5 +1,5 @@
 // Reusable panel controls.
-import { el, clamp, fmtSigned } from './util.js';
+import { el, clamp, fmtSigned, revealIn } from './util.js';
 import { icon } from './icons.js';
 
 const decimals = (step) => (String(step).split('.')[1] || '').length;
@@ -96,7 +96,13 @@ export function section(title, { id, open = true, onReset, right, badge, enabled
     }
     root.classList.toggle('open');
     // Opening slides the content in; only on the click, since panels rebuild often.
-    if (opening) { root.classList.add('opening'); body.addEventListener('animationend', () => root.classList.remove('opening'), { once: true }); }
+    if (opening) {
+      root.classList.add('opening');
+      body.addEventListener('animationend', () => root.classList.remove('opening'), { once: true });
+      if (root.dataset.id?.startsWith('presets-')) {
+        requestAnimationFrame(() => revealIn(root, { behavior: 'auto' }));
+      }
+    }
     remember(root);
     try { localStorage.setItem('lumen:sections', JSON.stringify(openState)); } catch { /* ignore */ }
   };

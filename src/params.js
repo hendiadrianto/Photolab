@@ -293,6 +293,202 @@ export const PRESETS = [
     }
   } },
 
+
+  // New Core collection — distinct muted color recipes.
+  { group: 'Core', name: 'Classic Cinematic', settings: {
+    exposure: -0.08, contrast: 20, highlights: -38, shadows: -8,
+    whites: -10, blacks: -14, vibrance: -8, saturation: -12,
+    clarity: -5, dehaze: 3,
+    hsl: {
+      hue: [0, -5, -12, -12, -8, -10, -4, 0],
+      sat: [-8, 4, -32, -24, -12, -24, -12, -8],
+      lum: [0, 5, -8, -8, -2, -12, -4, 0]
+    },
+    grading: {
+      shadows: {h: 205, s: 22, l: -5},
+      midtones: {h: 32, s: 12, l: 0},
+      highlights: {h: 40, s: 18, l: 2},
+      blending: 65, balance: 8
+    },
+    curve: {
+      master: C([[0,0.025],[0.22,0.19],[0.5,0.49],[0.76,0.79],[1,0.97]]),
+      b: C([[0,0.025],[0.5,0.49],[1,0.97]])
+    },
+    vignette: {amount:-14}, grain: {amount:8,size:23}
+  } },
+
+  { group: 'Core', name: 'Dark Cinematic', settings: {
+    exposure: -0.28, contrast: 24, highlights: -42, shadows: -18,
+    whites: -16, blacks: -24, vibrance: -12, saturation: -18,
+    clarity: -4, dehaze: 5,
+    hsl: {
+      hue: [0,-8,-16,-18,-12,-14,-6,0],
+      sat: [-12,-2,-38,-32,-18,-30,-16,-12],
+      lum: [-4,0,-12,-14,-8,-18,-8,-4]
+    },
+    grading: {
+      shadows: {h: 210,s: 26,l:-8},
+      midtones: {h: 30,s: 10,l:-2},
+      highlights: {h: 36,s: 18,l:0},
+      blending: 60,balance:-12
+    },
+    curve: {
+      master: C([[0,0.012],[0.2,0.14],[0.5,0.45],[0.76,0.74],[1,0.94]]),
+      b: C([[0,0.018],[0.5,0.47],[1,0.95]])
+    },
+    vignette: {amount:-22}, grain: {amount:10,size:25}
+  } },
+
+  { group: 'Core', name: 'Dark Vintage', settings: {
+    exposure:-0.16, contrast:10, highlights:-35, shadows:8,
+    whites:-12, blacks:8, temp:7, tint:3,
+    vibrance:-8, saturation:-20, texture:-5, clarity:-8,
+    hsl: {
+      hue:[0,3,-10,-12,-5,-8,0,0],
+      sat:[-12,-8,-28,-30,-18,-22,-12,-12],
+      lum:[2,7,-5,-8,0,-10,0,0]
+    },
+    grading: {
+      shadows:{h:28,s:17,l:1},
+      midtones:{h:34,s:13,l:1},
+      highlights:{h:42,s:19,l:3},
+      blending:70,balance:5
+    },
+    curve:{master:C([[0,0.075],[0.24,0.23],[0.5,0.5],[0.76,0.78],[1,0.95]])},
+    grain:{amount:24,size:28,roughness:55}, vignette:{amount:-18}
+  } },
+
+  { group: 'Core', name: 'Dark Aesthetic', settings: {
+    exposure:-0.22, contrast:17, highlights:-32, shadows:-12,
+    whites:-12, blacks:-18, temp:-2, vibrance:-12,
+    saturation:-22, texture:4, clarity:3, dehaze:4,
+    hsl: {
+      hue:[0,-5,-12,-8,-8,-12,-4,0],
+      sat:[-14,-12,-30,-28,-18,-25,-14,-12],
+      lum:[-2,2,-8,-10,-5,-12,-5,0]
+    },
+    grading: {
+      shadows:{h:218,s:14,l:-5},
+      midtones:{h:220,s:5,l:-1},
+      highlights:{h:42,s:9,l:1},
+      blending:60,balance:-8
+    },
+    curve:{master:C([[0,0.025],[0.25,0.21],[0.5,0.48],[0.75,0.77],[1,0.96]])},
+    vignette:{amount:-20}
+  } },
+
+  { group: 'Core', name: 'Dark Orange', settings: {
+    exposure:-0.18, contrast:20, highlights:-38, shadows:-10,
+    whites:-12, blacks:-20, temp:5, tint:3,
+    vibrance:-5, saturation:-15, clarity:-3, dehaze:4,
+    hsl: {
+      hue:[0,-8,-22,-18,-12,-18,-8,0],
+      sat:[-12,8,-38,-32,-18,-28,-14,-10],
+      lum:[-2,8,-12,-12,-5,-16,-6,0]
+    },
+    grading: {
+      shadows:{h:205,s:18,l:-6},
+      midtones:{h:28,s:20,l:0},
+      highlights:{h:35,s:25,l:2},
+      blending:65,balance:18
+    },
+    curve:{master:C([[0,0.02],[0.24,0.18],[0.5,0.48],[0.76,0.78],[1,0.96]])},
+    vignette:{amount:-18}, grain:{amount:8,size:24}
+  } },
+
+  { group: 'Core', name: 'Soft Clean', settings: {
+    exposure:0.16, contrast:-10, highlights:-28, shadows:25,
+    whites:9, blacks:7, temp:2, tint:2,
+    vibrance:5, saturation:-10, texture:-8, clarity:-12, dehaze:-2,
+    hsl: {
+      hue:[0,0,-6,-8,0,-4,0,0],
+      sat:[-8,-8,-20,-18,-10,-12,-8,-8],
+      lum:[3,9,5,5,3,2,2,0]
+    },
+    grading: {
+      shadows:{h:190,s:5,l:2},
+      midtones:{h:38,s:5,l:2},
+      highlights:{h:45,s:8,l:3},
+      blending:75,balance:12
+    },
+    curve:{master:C([[0,0.055],[0.25,0.27],[0.5,0.52],[0.75,0.78],[1,0.97]])}
+  } },
+
+  { group: 'Core', name: 'Soft Moody', settings: {
+    exposure:-0.08, contrast:5, highlights:-36, shadows:18,
+    whites:-5, blacks:5, temp:3, vibrance:-5, saturation:-18,
+    texture:-6, clarity:-10, dehaze:1,
+    hsl: {
+      hue:[0,-4,-12,-10,-5,-8,-3,0],
+      sat:[-12,-8,-28,-25,-14,-18,-10,-10],
+      lum:[2,5,-5,-5,0,-8,-3,0]
+    },
+    grading: {
+      shadows:{h:205,s:13,l:-2},
+      midtones:{h:32,s:9,l:1},
+      highlights:{h:42,s:12,l:2},
+      blending:70,balance:-2
+    },
+    curve:{master:C([[0,0.06],[0.24,0.23],[0.5,0.49],[0.76,0.77],[1,0.95]])},
+    vignette:{amount:-12}, grain:{amount:8,size:24}
+  } },
+
+  { group: 'Core', name: 'Dark Green', settings: {
+    exposure:-0.22, contrast:21, highlights:-35, shadows:-14,
+    whites:-12, blacks:-22, temp:-3, tint:-4,
+    vibrance:-8, saturation:-17, clarity:4, dehaze:5,
+    hsl: {
+      hue:[0,-8,-18,18,-10,-16,-5,0],
+      sat:[-12,-8,-28,-5,-18,-28,-12,-12],
+      lum:[-2,3,-10,-12,-5,-14,-5,0]
+    },
+    grading: {
+      shadows:{h:145,s:20,l:-7},
+      midtones:{h:155,s:10,l:-2},
+      highlights:{h:48,s:10,l:1},
+      blending:65,balance:-10
+    },
+    curve:{master:C([[0,0.018],[0.25,0.18],[0.5,0.47],[0.76,0.76],[1,0.95]])},
+    vignette:{amount:-20}
+  } },
+
+  { group: 'Core', name: 'White Green', settings: {
+    exposure:0.22, contrast:-12, highlights:-30, shadows:28,
+    whites:15, blacks:8, temp:1, tint:-3,
+    vibrance:-2, saturation:-12, texture:-8, clarity:-10,
+    hsl: {
+      hue:[0,-2,-12,12,-8,-10,0,0],
+      sat:[-10,-8,-25,-18,-12,-15,-8,-8],
+      lum:[3,8,5,12,5,3,2,0]
+    },
+    grading: {
+      shadows:{h:150,s:8,l:3},
+      midtones:{h:120,s:6,l:2},
+      highlights:{h:48,s:7,l:4},
+      blending:75,balance:18
+    },
+    curve:{master:C([[0,0.065],[0.25,0.28],[0.5,0.53],[0.75,0.79],[1,0.98]])}
+  } },
+
+  { group: 'Core', name: 'Soft Green', settings: {
+    exposure:0.10, contrast:-7, highlights:-28, shadows:22,
+    whites:7, blacks:5, temp:1, tint:-3,
+    vibrance:2, saturation:-13, texture:-5, clarity:-9,
+    hsl: {
+      hue:[0,-3,-12,15,-8,-10,-3,0],
+      sat:[-10,-8,-25,-12,-12,-15,-8,-8],
+      lum:[2,7,2,9,3,0,0,0]
+    },
+    grading: {
+      shadows:{h:150,s:12,l:1},
+      midtones:{h:135,s:9,l:2},
+      highlights:{h:45,s:9,l:2},
+      blending:72,balance:8
+    },
+    curve:{master:C([[0,0.045],[0.25,0.26],[0.5,0.51],[0.75,0.78],[1,0.97]])},
+    vignette:{amount:-8}
+  } },
+
   { group: 'Mood', name: 'Teal & Orange', settings: {
   contrast: 34, vibrance: 38, saturation: 14, dehaze: 12,
   grading: {

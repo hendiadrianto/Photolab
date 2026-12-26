@@ -500,6 +500,27 @@ body:not(.has-image) .panel-body { opacity: 0.35; pointer-events: none; }
 .preset { position: relative; display: flex; flex-direction: column; gap: 5px; padding: 0; border: none; background: transparent; cursor: pointer; text-align: left; }
 .preset-thumb { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; background: var(--chart-bg); display: block; transition: box-shadow 0.12s; }
 .preset:hover .preset-thumb { box-shadow: 0 0 0 2px var(--accent); }
+.preset.active .preset-thumb {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.preset.active::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
 .preset-name { font-size: 12px; color: var(--text-2); padding: 0 1px 2px; }
 .preset-del { position: absolute; top: 4px; right: 4px; background: rgba(0, 0, 0, 0.55); color: #fff; opacity: 0; }
 .preset:hover .preset-del { opacity: 1; }
@@ -1975,4 +1996,145 @@ body[data-mode="edit"] .pp-card.pp-job { bottom: auto; }
   padding: 10px 12px;
   margin: 0 -12px 12px;
   border-bottom: 1px solid var(--line);
+}
+
+/* Fix preset intensity touch interaction on mobile */
+@media (max-width: 860px) {
+  #panelBody .preset-intensity .range {
+    touch-action: none;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  #panelBody .preset-intensity.ctl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 24px 42px;
+    min-height: 0;
+    padding: 8px 12px 12px;
+    column-gap: 8px;
+    row-gap: 2px;
+  }
+  #panelBody .preset-intensity .ctl-top {
+    display: contents;
+  }
+  #panelBody .preset-intensity label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #panelBody .preset-intensity .val {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #panelBody .preset-intensity .range {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: 42px;
+    touch-action: pan-x;
+  }
+}
+
+@media (max-width: 860px) {
+  #panelBody .preset-intensity.ctl {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: 16px;
+    margin-right: 16px;
+    width: auto;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 860px) {
+  #panelBody .preset-intensity.ctl {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  #panelBody .preset-intensity.ctl {
+    padding-left: 16px;
+    padding-right: 16px;
+    width: 100%;
+  }
+}
+
+/* Preset action icon positions */
+.preset .preset-fav,
+.preset .preset-del {
+  position: absolute;
+  top: 4px;
+  z-index: 5;
+  background: rgba(0,0,0,.58);
+  color: #fff;
+  opacity: 1;
+}
+
+.preset .preset-fav {
+  left: 4px;
+  right: auto;
+}
+
+.preset .preset-del {
+  right: 4px;
+  left: auto;
+}
+
+.preset .preset-name {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 30px;
+}
+
+.preset .preset-export {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background: transparent;
+  color: var(--text-2);
+  opacity: 1;
+}
+
+.preset .preset-export:hover {
+  color: var(--accent);
+}
+
+.preset .preset-export {
+  bottom: 1px;
+  transform: translateY(-50%);
+}
+
+/* Keep mobile editor layout stable when browser bars expand or collapse */
+@media (max-width: 860px) {
+  .app {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+
+/* Lock mobile app gestures while preserving edit-panel scrolling */
+@media (max-width: 860px) {
+  html, body, .app {
+    overscroll-behavior: none;
+    touch-action: pan-y;
+  }
+
+  .panel-body, #panelBody {
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }

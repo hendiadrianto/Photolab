@@ -89,20 +89,48 @@ const $ = (id) => document.getElementById(id);
 const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
-class History {
-  constructor(limit = 250) { this.stack = []; this.i = -1; this.limit = limit; }
-  reset(state) { this.stack = [JSON.stringify(state)]; this.i = 0; }
+function historyState(params = app.params, photo = app.images[app.cur]) {
+  return {
+    params: clone(params),
+    presetFilter: clone(photo?.presetFilter || null),
+  };
+}
+
+class EditHistory {
+  constructor(limit = 250) {
+    this.stack = [];
+    this.i = -1;
+    this.limit = limit;
+  }
+
+  reset(state) {
+    this.stack = [JSON.stringify(state)];
+    this.i = 0;
+  }
+
   push(state) {
     const s = JSON.stringify(state);
     if (s === this.stack[this.i]) return false;
+
     this.stack.length = this.i + 1;
     this.stack.push(s);
+
     if (this.stack.length > this.limit) this.stack.shift();
+
     this.i = this.stack.length - 1;
     return true;
   }
-  undo() { return this.i > 0 ? JSON.parse(this.stack[--this.i]) : null; }
-  redo() { return this.i < this.stack.length - 1 ? JSON.parse(this.stack[++this.i]) : null; }
+
+  undo() {
+    return this.i > 0 ? JSON.parse(this.stack[--this.i]) : null;
+  }
+
+  redo() {
+    return this.i < this.stack.length - 1
+      ? JSON.parse(this.stack[++this.i])
+      : null;
+  }
+
   get canUndo() { return this.i > 0; }
   get canRedo() { return this.i < this.stack.length - 1; }
 }
@@ -154,7 +182,7 @@ const app = {
   panel: null,
   clipboard: null,
   m: null,
-  history: new History(),
+  history: new EditHistory(),
   state: {
     tool: 'edit', before: false, compare: 'off', splitX: 0.5, clip: false, showOverlay: true, sliding: false,
     activeMaskId: null, activeComp: 0, pick: null,
@@ -168,10 +196,10 @@ const app = {
   lensProfile() { return this.images[this.cur]?.lensProfile || null; },
 
   commit() {
-    if (!this.params) return;
-    if (this.history.push(this.params)) {
-      this.persist();
-      this.updateUndo();
+  if (!this.params) return;
+  if (this.history.push(historyState())) {
+    this.persist();
+    this.updateUndo();
     }
   },
 
@@ -203,17 +231,36 @@ const app = {
   },
 
   restore(p) {
-    if (!p) return;
-    this.params = p;
-    if (!p.masks.some((m) => m.id === this.state.activeMaskId)) {
-      this.state.activeMaskId = p.masks[p.masks.length - 1]?.id || null;
-      this.state.activeComp = 0;
-    }
-    this.persist();
-    this.updateUndo();
-    this.rebuildPanel();
-    this.requestRender();
+  if (!p) return;
+
+  // Support snapshot lama yang hanya berisi parameter edit.
+  const state = p.params ? p : {
+    params: p,
+    presetFilter: this.images[this.cur]?.presetFilter || null,
+  };
+
+  this.params = state.params;
+
+  const photo = this.images[this.cur];
+  if (photo) {
+    photo.presetFilter = clone(state.presetFilter || null);
+    catalog.updatePhoto(photo.id, {
+      params: this.params,
+      presetFilter: photo.presetFilter,
+    });
+  }
+
+  if (!this.params.masks.some((m) => m.id === this.state.activeMaskId)) {
+    this.state.activeMaskId = this.params.masks[this.params.masks.length - 1]?.id || null;
+    this.state.activeComp = 0;
+  }
+
+  this.persist();
+  this.updateUndo();
+  this.rebuildPanel();
+  this.requestRender();
   },
+
   undo() { const p = this.history.undo(); if (p) { this.restore(p); this.toast('Undo'); } },
   undoBatch() {
     const undo = this._batchUndo;
@@ -251,7 +298,9 @@ const app = {
     this.requestRender();
     if (name) this.toast(`Applied “${name}”`);
   },
-  presetLook: (p) => presetLook(p),
+  presetLook(p, base = null) {
+    return presetLook(p, this.images[this.cur], base);
+  },
   lookOfCurrent: (s) => lookOfCurrent(s),
   copySettings(choose = false) {
     const e = this.images[this.cur];
@@ -278,14 +327,25 @@ export const edit = ${JSON.stringify(this.params, null, 2)};
     const e = this.images[this.cur];
     if (e && this.params) pasteEditsTo([e.id]);
   },
+
   resetAll() {
-    if (!this.img) return;
-    this.params = defaultParams(this.img.aspect);
-    this.state.activeMaskId = null;
-    this.commit();
-    this.rebuildPanel();
-    this.fitView();
-    this.toast('All edits reset');
+  if (!this.img) return;
+
+  this.params = defaultParams(this.img.aspect);
+  this.state.activeMaskId = null;
+
+  const photo = this.images[this.cur];
+  if (photo?.presetFilter) {
+    photo.presetFilter = null;
+    this.presetFilterPreview = undefined;
+    catalog.updatePhoto(photo.id, { presetFilter: null }).catch(() => {});
+  }
+
+  this.commit();
+  this.rebuildPanel();
+  this.fitView();
+  this.requestRender();
+  this.toast('All edits reset');
   },
 
   // ------------------------------------------------------------ panels & tools
@@ -534,7 +594,7 @@ export const edit = ${JSON.stringify(this.params, null, 2)};
     if (toast) this.toast('Auto settings applied');
   },
 
- 
+
 async autoSubjectTone() {
   const e = this.images[this.cur], s = e?.sample;
   if (!s || !this.img) return;
@@ -601,7 +661,7 @@ async autoSubjectTone() {
       invert: true, baseExposure, target: 70, low: 55, high: 85,
     })
     : 0;
-  
+
   console.log('Auto+ DEBUG', {
   faces: people?.faces,
   skin: skinExposure,
@@ -844,12 +904,135 @@ async autoSubjectTone() {
   },
 
   renderParams() {
-    const p = this.preview || this.params;
-    if (!this.state.before) return this.state.showDepth && this.state.tool === 'ai' ? { ...p, _depthView: true } : p;
+  const p = this.preview || this.params;
+
+  if (this.state.before) {
     const d = defaultParams(this.img.aspect);
     d.geometry = p.geometry;
     return d;
+  }
+
+  const filter = this.presetFilterPreview !== undefined
+    ? this.presetFilterPreview
+    : this.images[this.cur]?.presetFilter;
+
+  const rendered = this.presetFilterParams(p, filter);
+
+  return this.state.showDepth && this.state.tool === 'ai'
+    ? { ...rendered, _depthView: true }
+    : rendered;
   },
+
+  presetFilterPreview: undefined,
+
+setPresetFilter(filter) {
+  const photo = this.images[this.cur];
+  if (!photo || !this.params) return;
+
+  photo.presetFilter = filter
+    ? {
+        preset: clone(filter.preset),
+        amount: Math.max(0, Math.min(100, filter.amount ?? 100)),
+      }
+    : null;
+
+  this.presetFilterPreview = undefined;
+
+  this.commit();
+
+  catalog.updatePhoto(photo.id, {
+    presetFilter: photo.presetFilter,
+  }).catch(() => {});
+
+  this.requestRender();
+  saveThumb();
+},
+
+previewPresetFilter(filter) {
+  this.presetFilterPreview = filter;
+  this.requestRender();
+},
+
+
+presetFilterParams(base, filter) {
+  if (!filter?.preset || !this.img) return base;
+
+  const preset = filter.preset;
+  const amount = Math.max(0, Math.min(100, filter.amount ?? 100));
+  if (!amount) return base;
+
+  const neutral = defaultParams(this.img.aspect);
+  const target = this.presetLook(
+    preset,
+    this.images[this.cur],
+    neutral
+  );
+
+  const t = amount / 100;
+
+  const applyDelta = (current, origin, styled) => {
+    if (
+      typeof current === 'number' &&
+      typeof origin === 'number' &&
+      typeof styled === 'number'
+    ) {
+      return current + (styled - origin) * t;
+    }
+
+    if (
+      Array.isArray(current) &&
+      Array.isArray(origin) &&
+      Array.isArray(styled)
+    ) {
+      if (
+        current.length !== origin.length ||
+        origin.length !== styled.length
+      ) return t < 0.5 ? current : styled;
+
+      return styled.map((v, i) =>
+        applyDelta(current[i], origin[i], v)
+      );
+    }
+
+    if (
+      current && origin && styled &&
+      typeof current === 'object' &&
+      typeof origin === 'object' &&
+      typeof styled === 'object'
+    ) {
+      const out = clone(current);
+
+      for (const key of Object.keys(styled)) {
+        if (key in origin) {
+          out[key] = applyDelta(
+            current[key] ?? origin[key],
+            origin[key],
+            styled[key]
+          );
+        }
+      }
+
+      return out;
+    }
+
+    return t < 0.5 ? current : styled;
+  };
+
+  const result = { ...base };
+
+  for (const field of Object.keys(preset.settings || {})) {
+    if (field in target && field in neutral) {
+      result[field] = applyDelta(
+        base[field],
+        neutral[field],
+        target[field]
+      );
+    }
+  }
+
+  return result;
+},
+
 
   renderNow() {
     const E = this.engine;
@@ -1039,7 +1222,7 @@ const saveThumb = debounce(tracked('thumbnail', async () => {
   const e = app.images[app.cur];
   if (!e || !app.img || app.preview || app.state.before) return;
   // Read back without making the CPU wait for the GPU (it used to stall for a moment after every edit).
-  const img = await app.renderSmallAsync(app.params, 480, 'thumb');
+  const img = await app.renderSmallAsync(app.renderParams(), 480, 'thumb');
   if (!img || app.images[app.cur] !== e) return;
   const c = el('canvas', { width: img.width, height: img.height });
   c.getContext('2d').putImageData(img, 0, 0);
@@ -1102,7 +1285,7 @@ async function mergeRemote(r) {
   if (r.thumb && r.thumb !== e.cloudThumb) { e.cloudThumb = r.thumb; const b = await (await fetch(r.thumb)).blob(); thumbURL(e, b); catalog.putThumb(e.id, b); }
   if (app.images[app.cur] === e && app.img && r.params && !app.state.sliding) {
     app.params = deepMerge(defaultParams(app.img.aspect), r.params);
-    app.history.reset(app.params);
+    app.history.reset(historyState());
     app.updateUndo();
     app.rebuildPanel();
     app.requestRender();
@@ -2177,7 +2360,7 @@ async function select(i) {
   app.preview = null;
   app.state.activeMaskId = params.masks[params.masks.length - 1]?.id || null;
   app.state.activeComp = 0;
-  app.history.reset(params);
+  app.history.reset(historyState(params));
   app.updateUndo();
   app.img = { name: e.name, aspect, kind: e.kind, raw: e.raw };
   track('photo_open', e.raw ? 'raw' : (e.kind || 'other'));
@@ -2445,25 +2628,55 @@ function pasteEditsTo(ids) {
   changeEdits(ids, (p, a) => batch.pasteEdits(p, c, a), ids.length === 1 ? `Pasted ${batch.describeClip(c)}` : `Pasted edits to ${plural(ids.length)}`);
 }
 function resetEdits(ids) {
+  const list = byIds(ids);
+  if (!list.length) return;
+
+  const cur = app.images[app.cur];
+
+  if (list.includes(cur) && app.img) {
+    cur.presetFilter = null;
+    app.presetFilterPreview = undefined;
+  }
+
   changeEdits(ids, (p, a) => defaultParams(a), `Reset ${plural(ids.length)}`);
+
+  for (const e of list) {
+    e.presetFilter = null;
+    catalog.updatePhoto(e.id, { presetFilter: null }).catch(() => {});
+  }
+
+  if (list.includes(cur)) {
+    app.requestRender();
+    saveThumb();
+  }
 }
+
 async function applyPresetTo(ids, preset, { quiet } = {}) {
-  // Photos never opened have no sample yet: measure them from their files first.
-  if (adapts(preset)) {
-    const todo = byIds(ids).filter((e) => !toneBaseOf(e));
-    if (todo.length > 3 && !quiet) app.toast(`Fitting “${preset.name}” to ${plural(todo.length)}…`);
-    for (const e of todo) {
-      await whenQuiet();
-      try {
-        const f = e.file || (await catalog.getFile(e.id)) || (e.src ? await folders.fileFor(e.src, { ask: false }) : null);
-        if (!f) continue;
-        const d = await decodeFile(f);
-        baseById.set(e.id, toneBase(sampleData(d.bitmap, 256)));
-        d.bitmap.close?.();
-      } catch { /* left unadapted */ }
+  const photos = byIds(ids);
+  if (!photos.length) return;
+
+  const current = app.images[app.cur];
+
+  for (const e of photos) {
+    const filter = {
+      preset: clone(preset),
+      amount: 100,
+    };
+
+    if (e === current && app.img) {
+      app.setPresetFilter(filter);
+    } else {
+      e.presetFilter = filter;
+      await catalog.updatePhoto(e.id, {
+        presetFilter: filter,
+      });
+      refreshThumbs([e]);
     }
   }
-  changeEdits(ids, (p, a, e) => withSettings(p, presetLook(preset, e), a), quiet ? '' : `Applied “${preset.name}” to ${plural(ids.length)}`);
+
+  if (!quiet) {
+    app.toast(`Applied filter “${preset.name}” to ${plural(photos.length)}`);
+  }
 }
 
 // Apply the adaptive Auto look to a whole album. Each photo gets its own tonal
@@ -2487,9 +2700,12 @@ function toneBaseOf(e) {
   return baseById.get(e.id) || null;
 }
 const adapts = (p) => p === AUTO_LOOK || (!p.partial && prefs.adaptivePresets !== false && (p.group !== 'Your presets' || p.adaptive));
-function presetLook(p, e = app.images[app.cur]) {
-  // Imported Lightroom presets change only what they contain, on top of the photo's own edit.
-  if (p.partial) return deepMerge(developSettings(e === app.images[app.cur] && app.params ? app.params : editOf(e)), p.settings);
+function presetLook(p, e = app.images[app.cur], base = null) {
+  // Lightroom presets are partial: apply only their included settings.
+  if (p.partial) {
+    const source = base || (e === app.images[app.cur] && app.params ? app.params : editOf(e));
+    return deepMerge(developSettings(source), p.settings);
+  }
   return adapts(p) ? adapt(p.settings, toneBaseOf(e)) : p.settings;
 }
 // Saving the open photo's look as an adaptive preset keeps only what it adds to the photo's base.
@@ -2523,7 +2739,8 @@ async function runThumbs() {
       const f = e.file || (await catalog.getFile(e.id)) || (e.src ? await folders.fileFor(e.src, { ask: false }) : null);
       if (!f) continue;
       const d = await decodeFile(f);
-      const tb = await editedThumb(d.bitmap, editOf(e), d.bitmap.width / d.bitmap.height);
+      const params = app.presetFilterParams(editOf(e), e.presetFilter);
+      const tb = await editedThumb(d.bitmap, params, d.bitmap.width / d.bitmap.height);
       d.bitmap.close?.();
       if (tb) { thumbURL(e, tb); catalog.putThumb(e.id, tb); }
       // Keep the photo in the editor on screen while working through the queue.
@@ -3151,7 +3368,12 @@ async function renderPhotoForExport(id, opts) {
   if (e === cur && app.img) {
     if (engineDirty) { await applySource(cur); engineDirty = false; }
     await ai.ensure(cur, app.params);
-    const { blob } = await renderExport(app, { ...opts, meta: e.meta, original: e.name });
+    const params = app.presetFilterParams(app.params, e.presetFilter);
+    const { blob } = await renderExport(
+      app,
+      { ...opts, meta: e.meta, original: e.name },
+    params
+);
     return { blob, base };
   }
   const file = await originalFile(e);
@@ -3162,7 +3384,11 @@ async function renderPhotoForExport(id, opts) {
   const sample = lin ? { data: lin.preview.data, w: lin.preview.w, h: lin.preview.h } : sampleData(d.bitmap);
   const w = lin ? lin.w : d.bitmap.width, h = lin ? lin.h : d.bitmap.height;
   const aspect = w / h;
-  const params = e.params && e.params.v === 1 ? deepMerge(defaultParams(aspect), e.params) : defaultParams(aspect);
+  let params = e.params && e.params.v === 1
+  ? deepMerge(defaultParams(aspect), e.params)
+  : defaultParams(aspect);
+
+  params = app.presetFilterParams(params, e.presetFilter);
   engineDirty = true;
   await app.engine.setImage(lin ? { kind: 'linear', data: lin.data, w, h, gain: lin.gain } : { kind: 'display', bitmap: d.bitmap }, computeStats(sample));
   app.engine.camKey = lin ? cameraKey(lin.meta || e.meta) : null;

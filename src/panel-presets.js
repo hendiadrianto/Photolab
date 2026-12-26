@@ -21,6 +21,29 @@ function loadFavorites() {
 function saveFavorites(set) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify([...set])); } catch { /* storage full */ }
 }
+
+function exportPresetFile(presets, filename = 'PhotoLab-presets') {
+  const data = {
+    format: 'rembrandt-presets',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    presets: presets.map(({ name, group, settings, adaptive, lr, partial }) => ({
+      name, group: group || 'Your presets',
+      settings: developSettings(settings),
+      ...(adaptive !== undefined ? { adaptive } : {}),
+      ...(lr ? { lr: true, partial: true } : {}),
+    })),
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${filename.replace(/[^a-z0-9_-]+/gi, '-').replace(/^-|-$/g, '') || 'PhotoLab-presets'}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 const presetKey = (p) => p.id || `builtin:${p.group || ''}:${p.name}`;
 
 // Built-in presets followed by the user's own.
@@ -43,6 +66,16 @@ export function buildPresetsPanel(app) {
   let presetBase = null;
   let selectedPreset = null;
   let selectedStrength = 100;
+
+  function syncActivePreset() {
+    const active = app.images[app.cur]?.presetFilter;
+    if (!active?.preset) return;
+
+    selectedPreset = active.preset;
+    selectedStrength = active.amount ?? 100;
+    intensities.set(presetKey(active.preset), selectedStrength);
+  }
+
   let favoritesOnly = false;
 
   // Blend the original photo settings with the complete preset result.
@@ -119,20 +152,29 @@ export function buildPresetsPanel(app) {
   }
 
   function applyPreset(p, amount) {
-    const key = presetKey(p);
-    // Keep one original baseline while switching between presets.
-    if (!presetBase) presetBase = copyPresetData(app.params);
-    const base = copyPresetData(presetBase);
-    activePreset = { key, base, target: makeTarget(p, base) };
-    app.applySettings(
-      blendSettings(activePreset.base, activePreset.target, amount),
-      `${p.name} · ${Math.round(amount)}%`
-    );
+  selectedPreset = p;
+  selectedStrength = amount;
+  intensities.set(presetKey(p), amount);
+
+  app.setPresetFilter({
+    preset: p,
+    amount,
+  });
+
+  renderThumbs();
+  cards.forEach((item) => {
+    const active = presetKey(item.preset) === presetKey(p);
+    item.cv.closest('.preset')?.classList.toggle('active', active);
+  });
   }
 
   function card(p, user) {
     const cv = el('canvas', { class: 'preset-thumb', width: 1, height: 1 });
     const key = presetKey(p);
+    const activeKey = () => {
+      const active = app.images[app.cur]?.presetFilter;
+      return active?.preset ? presetKey(active.preset) : null;
+    };
     const amount = () => intensities.get(key) ?? 100;
     const favorite = loadFavorites().has(key);
 
@@ -146,6 +188,11 @@ export function buildPresetsPanel(app) {
 
     const c = el('button', { class: 'preset', title: `Apply ${p.name}` },
       cv, el('span', { class: 'preset-name' }, p.name), star,
+      user ? iconButton('download', 'Export preset', (e) => {
+        e.stopPropagation();
+        exportPresetFile([p], p.name);
+        app.toast(`Exported “${p.name}”`);
+      }, 'sm preset-export') : null,
       user ? iconButton('trash', 'Delete preset', (e) => {
         e.stopPropagation();
         saveUser(loadUser().filter((x) => x.id !== p.id));
@@ -153,18 +200,31 @@ export function buildPresetsPanel(app) {
       }, 'sm preset-del') : null
     );
 
-    c.addEventListener('mouseenter', () => app.previewSettings(lookFor(p, amount())));
-    c.addEventListener('mouseleave', () => app.previewSettings(null));
+    const markActive = () => {
+      const active = activeKey() === key;
+      c.classList.toggle('active', active);
+      c.title = active ? `✓ Active: ${p.name}` : `Apply ${p.name}`;
+    };
+
+    markActive();
+
+    // c.addEventListener('mouseenter', () => {
+    //   app.previewPresetFilter({
+    //   preset: p,
+    //   amount: amount(),
+    //   });
+    // });
+
+    // c.addEventListener('mouseleave', () => {
+    //   app.previewPresetFilter(undefined);
+    // });
+
     c.addEventListener('click', () => {
       app.previewSettings(null);
-      selectedPreset = p;
-      selectedStrength = 100;
-      intensities.set(presetKey(p), 100);
-      applyPreset(p, 100);
+      const amount = intensities.get(key) ?? 100;
+      applyPreset(p, amount);
       const range = root.querySelector('.preset-intensity input[type="range"]');
       const value = root.querySelector('.preset-intensity input.val');
-      if (range) range.value = '100';
-      if (value) value.value = '100%';
       renderThumbs();
     });
 
@@ -173,6 +233,7 @@ export function buildPresetsPanel(app) {
   }
 
   function build() {
+    syncActivePreset();
     root.textContent = '';
     cards = [];
 
@@ -181,27 +242,72 @@ export function buildPresetsPanel(app) {
       min: 0, max: 100, def: 100,
       get: () => selectedStrength,
       set: (v) => {
-        selectedStrength = v;
-        if (!selectedPreset) return;
-        intensities.set(presetKey(selectedPreset), v);
-        if (activePreset?.key === presetKey(selectedPreset)) {
-          app.previewSettings(blendSettings(activePreset.base, activePreset.target, v));
-        }
-      },
-      commit: () => {
-        if (selectedPreset && activePreset?.key === presetKey(selectedPreset)) {
-          app.previewSettings(null);
-          app.applySettings(
-            blendSettings(activePreset.base, activePreset.target, selectedStrength),
-            `${selectedPreset.name} · ${Math.round(selectedStrength)}%`
-          );
-        }
-      },
+  selectedStrength = v;
+
+  if (!selectedPreset) return;
+
+  intensities.set(presetKey(selectedPreset), v);
+
+  app.previewPresetFilter({
+    preset: selectedPreset,
+    amount: v,
+  });
+},
+
+commit: () => {
+  if (!selectedPreset) return;
+
+  app.setPresetFilter({
+    preset: selectedPreset,
+    amount: selectedStrength,
+  });
+
+  renderThumbs();
+},
       format: (v) => `${Math.round(v)}%`,
     });
     intensityCtl.el.classList.add('preset-intensity');
     root.append(intensityCtl.el);
     const user = loadUser();
+    // Import presets exported by PhotoLab.
+    const importPhotoLab = () => {
+      const input = el('input', { type: 'file', accept: '.json,application/json' });
+      input.addEventListener('change', async () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (data.format !== 'rembrandt-presets' || data.version !== 1 ||
+              !Array.isArray(data.presets) || !data.presets.length) {
+            throw new Error('Invalid PhotoLab preset file');
+          }
+          const valid = data.presets.filter((p) =>
+            typeof p.name === 'string' && p.name.trim() &&
+            p.settings && typeof p.settings === 'object' && !Array.isArray(p.settings)
+          );
+          if (!valid.length) throw new Error('No valid presets found');
+
+          const list = loadUser();
+          for (const p of valid) {
+            list.push({
+              id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+              name: p.name.trim(),
+              group: p.group || 'Your presets',
+              settings: developSettings(p.settings),
+              ...(p.adaptive !== undefined ? { adaptive: p.adaptive } : {}),
+              ...(p.lr ? { lr: true, partial: true } : {}),
+            });
+          }
+          saveUser(list);
+          build();
+          app.toast(`Imported ${valid.length} preset${valid.length === 1 ? '' : 's'}`);
+        } catch (err) {
+          app.toast(`Couldn't import preset: ${err.message}`);
+        }
+      });
+      input.click();
+    };
+
     // Lightroom .xmp / .lrtemplate presets, or zip packs of them (lrpresets.js).
     const importLr = () => {
       const input = el('input', { type: 'file', multiple: true, accept: '.xmp,.lrtemplate,.zip,application/zip' });
@@ -232,6 +338,13 @@ export function buildPresetsPanel(app) {
         { label: 'Fit presets to each photo', checked: prefs.adaptivePresets !== false, onClick: () => { prefs.adaptivePresets = prefs.adaptivePresets === false; savePrefs(); cards.forEach((c) => { c.done = false; }); renderThumbs(); app.toast(prefs.adaptivePresets ? 'Presets now start from each photo’s own exposure and tones' : 'Presets apply their exact values'); } },
         { label: 'Show favorites only', checked: favoritesOnly, onClick: () => { favoritesOnly = !favoritesOnly; build(); } },
         { label: 'Use the look of a photo…', icon: 'photos', onClick: fromPhoto },
+        { label: 'Import PhotoLab presets…', icon: 'upload', onClick: importPhotoLab },
+        { label: 'Export all your presets…', icon: 'download', onClick: () => {
+          const all = loadUser();
+          if (!all.length) { app.toast('No custom presets to export'); return; }
+          exportPresetFile(all);
+          app.toast(`Exported ${all.length} presets`);
+        } },
         { label: 'Import Lightroom presets…', icon: 'presets', onClick: importLr },
       ]);
     }, 'sm');
@@ -310,7 +423,10 @@ export function buildPresetsPanel(app) {
       while (c && (c.done || !c.cv.offsetParent)) c = cards[i++];
       if (!c) { app.requestRender(); return; }
       c.done = true;
-      const params = withSettings(app.params, lookFor(c.preset, c.amount()), app.img.aspect);
+      const params = app.presetFilterParams(app.params, {
+        preset: c.preset,
+        amount: c.amount(),
+      });
       params.masks = [];
       const img = app.renderSmall(params, 144);
       if (img) {
